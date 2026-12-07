@@ -131,6 +131,10 @@ details p{color:var(--muted);padding:0 28px 18px 0;max-width:760px}
 .tile.dk{background:#142B49;color:#fff;--cut:#142B49}.tile i{position:absolute;left:12px;bottom:8px;font:500 11.5px Inter;font-style:normal;opacity:.6}
 .tile .app{width:70px;height:70px;border-radius:17px;background:#142B49;display:grid;place-items:center;--cut:#142B49;color:#fff}.tile .app svg{width:52px;height:52px}
 @media(max-width:760px){.kit{grid-template-columns:1fr}}
+.fd{grid-column:1/-1;display:flex;gap:20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:24px;margin-top:8px}
+.fd .av{width:64px;height:64px;border-radius:50%;background:#142B49;color:#fff;display:grid;place-items:center;font:700 20px Manrope,sans-serif;flex:none;border:2px solid var(--gold)}
+.fd h3{font-size:19px;margin:0}.fd .r{color:var(--goldtx);font:600 13px Inter;margin:2px 0 8px}.fd p{color:var(--muted);font-size:15px}
+@media(max-width:560px){.fd{flex-direction:column;align-items:flex-start}}
 footer{background:#0e1d33;color:#b4bfcd;padding:56px 0 30px;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
 footer h4{color:#fff;font:700 14px Manrope;margin:0 0 12px}footer a{display:block;margin-bottom:8px}footer a:hover{color:var(--gold)}
@@ -200,7 +204,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 
 <section class="alt" id="who"><div class="wrap">
 <h2>Designed Around the Way Small Businesses Work.</h2>
-<p class="sub">The first version focuses on interior designers and renovation businesses, with more segments to follow.</p>
+<p class="sub">SamSaarthi is built for any business that wins customers through enquiries and quotations.</p>
 <div class="grid" id="aud"></div></div></section>
 
 <section class="dark" id="smarter"><div class="wrap">
@@ -220,6 +224,8 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 <section class="alt" id="about"><div class="wrap about">
 <h2>Every Business Deserves a Better Saathi.</h2>
 <div class="t"><p>SamSaarthi was envisioned with a simple belief: managing a growing business should not mean losing track of valuable customer opportunities.</p><p>We want to make everyday business management simpler by helping small businesses organise enquiries, track quotations and stay connected with potential customers.</p><p>Our goal is to become a trusted companion for India’s growing small-business community.</p></div>
+
+<div class="fd"><div class="av" aria-hidden="true">SD</div><div><h3>Shraddha Prakash Daute</h3><div class="r">Founder, SamSaarthi · Mumbai</div><p>Shraddha is a product manager who builds products around real user problems. She is creating SamSaarthi, working closely with small businesses to make enquiry and quotation follow-ups simple and dependable.</p></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -245,7 +251,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 </main>
 
 <footer><div class="wrap">
-<div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p></div>
+<div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p><p style="margin-top:12px">Mumbai, India<br><a href="mailto:samsaarthiorg@gmail.com" style="display:inline">samsaarthiorg@gmail.com</a></p></div>
 <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a></div>
 <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
@@ -260,7 +266,7 @@ cards('problems',[['inbox','Enquiries everywhere','Customer enquiries arrive fro
 cards('feats',[['users','Smart Lead Management','Keep customer enquiries organised in one place.'],['doc','Quotation Tracking','Track quotations from draft to sent, negotiation and acceptance.'],['chat','Follow-up Assistant','Prepare personalised customer follow-up messages based on customer and quotation details.'],['bell','Smart Reminders','Know exactly which customer requires your attention and when.'],['bars','Business Insights','Understand enquiries, quotations, follow-ups and customer conversions through simple dashboards.']]);
 cards('aud',[['pen','Interior Designers','Manage renovation enquiries, site visits and customer quotations.'],['home','Home Renovation Businesses','Track project enquiries and quotation follow-ups.'],['ring','Wedding Planners','Manage prospective customers, packages and bookings.'],['bld','Real Estate Consultants','Organise property enquiries and customer interactions.'],['cap','Coaching Institutes','Track student enquiries and admission follow-ups.'],['tool','Small Service Businesses','Organise enquiries and strengthen customer relationships.']]);
 cards('smart',[['chat','Personalised messages','Prepare customer messages in minutes.'],['list','Customer note summaries','See the key points of every conversation at a glance.'],['flag','Overdue follow-ups','Spot the customers you have not contacted in time.'],['arrow','Next action','Get a suggested next step for each opportunity.'],['doc','Pending quotations','Keep an eye on every quotation awaiting a decision.'],['bars','Business performance','Understand how your enquiries turn into customers.']]);
-var faq=[['What is SamSaarthi?','SamSaarthi is a business lead and quotation management platform that helps small businesses organise enquiries, track quotations and follow up with customers on time.'],['Who can use SamSaarthi?','The first version is designed for interior designers and home renovation businesses. Wedding planners, real estate consultants, coaching institutes and other enquiry-driven businesses are planned for later.'],['How does the follow-up assistant work?','It prepares a personalised message draft using the customer and quotation details you have recorded. You review and edit the message before using it.'],['Can I manage customer quotations?','Yes. You can record quotation amounts, dates and statuses, from draft to sent, negotiation and acceptance.'],['Does SamSaarthi automatically send WhatsApp messages?','No. The initial version helps you prepare messages that you review and send manually. Automatic messaging integration is not available.'],['Is it suitable for small businesses?','Yes. SamSaarthi is designed around the way small businesses work, and is simple enough for a non-technical owner.'],['Can I use it on my mobile?','SamSaarthi is being designed for mobile use. The product previews on this page show the intended experience and are illustrative.'],['How can I join the early-access programme?','Fill in the registration form on this page. We will contact you as early-access places open.']];
+var faq=[['What is SamSaarthi?','SamSaarthi is a business lead and quotation management platform that helps small businesses organise enquiries, track quotations and follow up with customers on time.'],['Who can use SamSaarthi?','SamSaarthi is designed for small, enquiry-driven businesses such as interior designers, renovation businesses, wedding planners, real estate consultants, coaching institutes and service providers.'],['How does the follow-up assistant work?','It prepares a personalised message draft using the customer and quotation details you have recorded. You review and edit the message before using it.'],['Can I manage customer quotations?','Yes. You can record quotation amounts, dates and statuses, from draft to sent, negotiation and acceptance.'],['Does SamSaarthi automatically send WhatsApp messages?','No. The initial version helps you prepare messages that you review and send manually. Automatic messaging integration is not available.'],['Is it suitable for small businesses?','Yes. SamSaarthi is designed around the way small businesses work, and is simple enough for a non-technical owner.'],['Can I use it on my mobile?','SamSaarthi is being designed for mobile use. The product previews on this page show the intended experience and are illustrative.'],['How can I join the early-access programme?','Fill in the registration form on this page. We will contact you as early-access places open.']];
 document.getElementById('faqs').innerHTML=faq.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
 function r(t,s,c){return '<div class="li"><div><b>'+t+'</b><small>'+s+'</small></div>'+(c?'<span class="chip">'+c+'</span>':'')+'</div>'}
 function k(n,l){return '<div><b>'+n+'</b>'+l+'</div>'}
