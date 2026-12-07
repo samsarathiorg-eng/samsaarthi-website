@@ -242,23 +242,13 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 </form>
 </div></section>
 
-<section id="brand" style="padding:56px 0"><div class="wrap">
-<h3 style="font-size:20px">Brand assets</h3>
-<div class="kit">
-<div class="tile"><div class="logo"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></div><i>Primary logo</i></div>
-<div class="tile"><svg width="70" height="70"><use href="#emb"/></svg><i>Icon only</i></div>
-<div class="tile"><div class="wm" style="font-size:30px">SamSaarthi</div><i>Wordmark</i></div>
-<div class="tile"><div class="app"><svg><use href="#emb"/></svg></div><i>App icon</i></div>
-<div class="tile dk"><div class="logo light"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></div><i>White version</i></div>
-<div class="tile"><svg width="32" height="32"><use href="#emb"/></svg><i>Favicon</i></div>
-</div></div></section>
 </main>
 
 <footer><div class="wrap">
 <div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p></div>
 <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a></div>
-<div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#brand">Brand assets</a></div>
-<div><h4>Legal</h4><a href="#" onclick="return false">Privacy Policy</a><a href="#" onclick="return false">Terms and Conditions</a></div>
+<div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
 <div class="c">© 2026 SamSaarthi. All rights reserved.</div>
 </div></footer>
 
@@ -302,7 +292,12 @@ bad(g('c'),g('c').value?'':'Select your business category.'),bad(g('y'),g('y').v
 bad(g('p'),g('p').checked?'':'Please accept to continue.')].every(Boolean);
 res.className='';res.textContent='';
 if(!ok){res.textContent='Please correct the highlighted fields.';return}
-res.className='ok';res.textContent='Thank you, '+g('n').value.trim()+'. Your details are valid. This preview website is not yet connected to a database, so your registration has not been stored.';};
+var KEY='852a8ff3-15fd-411a-ad9d-f56f103fc6ea',btn=f.querySelector('button[type=submit]');
+btn.disabled=true;btn.textContent='Sending…';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'New SamSaarthi early-access registration',from_name:'SamSaarthi website',name:g('n').value.trim(),business:g('b').value.trim(),email:g('e').value.trim(),mobile:mob,category:g('c').value,city:g('y').value.trim(),consent:'Yes'})})
+.then(function(x){return x.json()}).then(function(d){if(!d.success)throw 0;res.className='ok';res.textContent='Thank you, '+g('n').value.trim()+'. We have received your details and will be in touch with you soon.';f.reset();})
+.catch(function(){res.className='';res.textContent='Sorry, something went wrong. Please try again in a little while.'})
+.then(function(){btn.disabled=false;btn.textContent='Get Early Access'});};
 </script>
 </body>
 </html>
