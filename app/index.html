@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SamSaarthi – Sign in</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M64 20l16 9-16 9z' fill='%23B69A6A'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--navy:#142B49;--gold:#B69A6A;--bg:#F5F3EF;--surface:#fff;--ink:#142B49;--muted:#4d5e73;--line:#dcd7cc;--err:#b3382c;--cut:var(--bg);padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--err:#ff9d92}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--err:#ff9d92}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.wm{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink)}.logo svg{width:38px;height:38px}.wm{font-weight:800;font-size:20px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.auth{max-width:420px;margin:56px auto;padding:0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 20px 50px -28px rgba(20,43,73,.35)}
+.auth h1{font-size:26px;margin:22px 0 6px}.sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+label{display:block;font:600 13px Inter;margin:14px 0 5px}
+input{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:12px 22px;border-radius:6px;font:600 15px Inter;cursor:pointer;width:100%;margin-top:20px}
+.btn:hover{opacity:.92}.btn:disabled{opacity:.6;cursor:wait}
+.btn.sm{width:auto;margin:0;padding:8px 14px;font-size:14px}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){background:var(--gold);border-color:var(--gold);color:#142B49}}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:500 14px Inter;padding:0}
+.msg{margin-top:14px;font-size:14px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--ink);background:rgba(182,154,106,.15);border-left:3px solid var(--gold);padding:10px 12px;border-radius:4px}
+.sw{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
+header{border-bottom:1px solid var(--line);background:var(--bg)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+main{padding:36px 0 64px}main h2{font-size:28px}.muted{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}.kpi b{display:block;font:800 30px Manrope}.kpi span{color:var(--muted);font-size:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-top:16px}.box h3{font-size:18px;margin-bottom:6px}.box p{color:var(--muted);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><path d="M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6" fill="none" stroke="var(--cut)" stroke-width="7" stroke-linecap="round"/><path d="M64 20l16 9-16 9z" fill="#B69A6A"/></symbol></defs></svg>
+
+<div id="authView" class="auth" hidden>
+<a class="logo" href="../"><svg><use href="#emb"/></svg><span class="wm">SamSaarthi</span></a>
+<div class="card" style="margin-top:22px">
+<h1 id="aTitle">Sign in</h1><p class="sub" id="aSub">Welcome back. Sign in to manage your enquiries.</p>
+<div id="bizWrap" hidden><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email">
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+<button class="btn" id="go" type="button">Sign in</button>
+<div class="msg" id="amsg" role="status"></div>
+<div class="sw"><span id="swText">New to SamSaarthi?</span> <button class="link" id="sw" type="button">Create an account</button></div>
+</div></div>
+
+<div id="appView" hidden>
+<header><div class="wrap"><a class="logo" href="../"><svg><use href="#emb"/></svg><span class="wm">SamSaarthi</span></a>
+<div style="display:flex;gap:12px;align-items:center"><span class="muted" id="who" style="font-size:14px"></span><button class="btn sm ghost" id="out" type="button">Sign out</button></div></div></header>
+<main class="wrap">
+<h2 id="wsName">Your workspace</h2><p class="muted">Early version: your workspace is ready. Enquiries, quotations and follow-ups are coming next.</p>
+<div class="kpis"><div class="kpi"><b id="k1">0</b><span>Customers</span></div><div class="kpi"><b id="k2">0</b><span>Enquiries</span></div><div class="kpi"><b id="k3">0</b><span>Quotations</span></div><div class="kpi"><b id="k4">0</b><span>Follow-ups</span></div></div>
+<div class="box"><h3>Support access</h3><p id="supText">Our team cannot see your customer data unless you allow it. You can switch it on for a few days if you need help, and switch it off any time.</p>
+<div class="row"><button class="btn sm" id="supOn" type="button">Allow for 3 days</button><button class="btn sm ghost" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg" role="status"></div></div>
+</main></div>
+
+<script>
+var SB=supabase.createClient('https://fmbvegyaiigzkswcxexr.supabase.co','sb_publishable_FBNA_PBw5jcaI8698wWx4w_r5jzr2DD');
+var $=function(i){return document.getElementById(i)},mode='in',wsId=null;
+function setMsg(el,t,c){el.textContent=t||'';el.className='msg'+(c?' '+c:'')}
+function setMode(m){mode=m;var up=m==='up';
+$('aTitle').textContent=up?'Create your account':'Sign in';
+$('aSub').textContent=up?'Start organising your enquiries and follow-ups.':'Welcome back. Sign in to manage your enquiries.';
+$('go').textContent=up?'Create account':'Sign in';$('bizWrap').hidden=!up;
+$('pw').autocomplete=up?'new-password':'current-password';
+$('swText').textContent=up?'Already have an account?':'New to SamSaarthi?';
+$('sw').textContent=up?'Sign in':'Create an account';setMsg($('amsg'),'')}
+$('sw').onclick=function(){setMode(mode==='in'?'up':'in')};
+function friendly(e){var m=(e&&e.message)||'';
+if(/Invalid login/i.test(m))return 'Email or password is incorrect.';
+if(/already registered/i.test(m))return 'This email already has an account. Please sign in.';
+if(/Email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox.';
+if(/rate limit|too many/i.test(m))return 'Too many attempts. Please wait a few minutes and try again.';
+return 'Something went wrong. Please try again.'}
+$('go').onclick=async function(){
+var email=$('em').value.trim(),pw=$('pw').value,biz=$('biz').value.trim(),up=mode==='up';
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return setMsg($('amsg'),'Enter a valid email address.','err');
+if(pw.length<8)return setMsg($('amsg'),'Password must be at least 8 characters.','err');
+if(up&&biz.length<2)return setMsg($('amsg'),'Enter your business name.','err');
+$('go').disabled=true;setMsg($('amsg'),'');
+try{
+if(up){var r=await SB.auth.signUp({email:email,password:pw,options:{data:{business_name:biz},emailRedirectTo:location.origin+location.pathname}});
+if(r.error)throw r.error;
+if(!r.data.session)setMsg($('amsg'),'Account created. Please check your email and confirm your address, then sign in.','ok')}
+else{var s=await SB.auth.signInWithPassword({email:email,password:pw});if(s.error)throw s.error}
+}catch(e){setMsg($('amsg'),friendly(e),'err')}
+$('go').disabled=false};
+['em','pw','biz'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()})});
+$('out').onclick=function(){SB.auth.signOut()};
+async function cnt(t){var r=await SB.from(t).select('*',{count:'exact',head:true});return r.count||0}
+async function loadApp(user){
+$('who').textContent=user.email;
+var w=await SB.from('workspaces').select('id,name').limit(1).maybeSingle();
+if(w.data){wsId=w.data.id;$('wsName').textContent=w.data.name}
+var c=await Promise.all([cnt('customers'),cnt('enquiries'),cnt('quotations'),cnt('followups')]);
+['k1','k2','k3','k4'].forEach(function(k,i){$(k).textContent=c[i]});refreshSup()}
+async function refreshSup(){
+var g=await SB.from('support_grants').select('expires_at').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(1);
+var on=g.data&&g.data.length;
+$('supText').textContent=on?'Support access is ON until '+new Date(g.data[0].expires_at).toLocaleString()+'. Turn it off any time.':'Our team cannot see your customer data unless you allow it. You can switch it on for a few days if you need help, and switch it off any time.'}
+$('supOn').onclick=async function(){if(!wsId)return;var r=await SB.rpc('grant_support_access',{ws:wsId,days:3});
+setMsg($('smsg'),r.error?'Could not turn on support access.':'Support access turned on for 3 days.',r.error?'err':'ok');refreshSup()};
+$('supOff').onclick=async function(){if(!wsId)return;var r=await SB.rpc('revoke_support_access',{ws:wsId});
+setMsg($('smsg'),r.error?'Could not turn off support access.':'Support access turned off.',r.error?'err':'ok');refreshSup()};
+SB.auth.onAuthStateChange(function(ev,session){
+var u=session&&session.user;$('authView').hidden=!!u;$('appView').hidden=!u;
+document.title=u?'SamSaarthi – Dashboard':'SamSaarthi – Sign in';
+if(u)setTimeout(function(){loadApp(u)},0)});
+SB.auth.getSession().then(function(r){if(!r.data.session){$('authView').hidden=false}});
+</script>
+</body>
+</html>
