@@ -37,6 +37,17 @@ main{padding:36px 0 64px}main h2{font-size:28px}.muted{color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font:600 15px Inter;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.bar input,.bar select{width:auto;flex:1;min-width:150px}
+.er{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.er b{display:block;font-weight:600}.er small{color:var(--muted);font-size:13.5px}.er select{width:auto;min-width:150px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}
+select{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
+@media(max-width:620px){.fg{grid-template-columns:1fr}.er{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -58,10 +69,30 @@ main{padding:36px 0 64px}main h2{font-size:28px}.muted{color:var(--muted)}
 <header><div class="wrap"><a class="logo" href="../"><svg><use href="#emb"/></svg><span class="wm">SamSaarthi</span></a>
 <div style="display:flex;gap:12px;align-items:center"><span class="muted" id="who" style="font-size:14px"></span><button class="btn sm ghost" id="out" type="button">Sign out</button></div></div></header>
 <main class="wrap">
-<h2 id="wsName">Your workspace</h2><p class="muted">Early version: your workspace is ready. Enquiries, quotations and follow-ups are coming next.</p>
+<div class="tabs" role="tablist"><button id="tDash" role="tab" aria-selected="true" type="button">Dashboard</button><button id="tEnq" role="tab" aria-selected="false" type="button">Enquiries</button></div>
+<div id="vDash"><h2 id="wsName">Your workspace</h2><p class="muted">Early version: your workspace is ready. Enquiries, quotations and follow-ups are coming next.</p>
 <div class="kpis"><div class="kpi"><b id="k1">0</b><span>Customers</span></div><div class="kpi"><b id="k2">0</b><span>Enquiries</span></div><div class="kpi"><b id="k3">0</b><span>Quotations</span></div><div class="kpi"><b id="k4">0</b><span>Follow-ups</span></div></div>
 <div class="box"><h3>Support access</h3><p id="supText">Our team cannot see your customer data unless you allow it. You can switch it on for a few days if you need help, and switch it off any time.</p>
 <div class="row"><button class="btn sm" id="supOn" type="button">Allow for 3 days</button><button class="btn sm ghost" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg" role="status"></div></div>
+</div>
+<div id="vEnq" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Enquiries</h2><button class="btn sm" id="eNew" type="button">+ New enquiry</button></div>
+<div class="box" id="eForm" hidden><h3>New enquiry</h3>
+<div class="fg">
+<div><label for="cn">Customer name *</label><input id="cn"></div>
+<div><label for="cp">Mobile</label><input id="cp" type="tel" placeholder="98765 43210"></div>
+<div><label for="ce">Email</label><input id="ce" type="email"></div>
+<div><label for="cc">City</label><input id="cc"></div>
+<div><label for="cs">Source</label><select id="cs"><option value="">Select source</option><option>Website</option><option>Referral</option><option>WhatsApp</option><option>Phone call</option><option>Instagram</option><option>Other</option></select></div>
+<div><label for="eb">Budget (₹)</label><input id="eb" inputmode="numeric"></div>
+<div class="full"><label for="et">Enquiry title *</label><input id="et" placeholder="e.g. 3BHK interior, Andheri"></div>
+<div class="full"><label for="er">Requirement notes</label><textarea id="er"></textarea></div>
+</div>
+<div class="row"><button class="btn sm" id="eSave" type="button">Save enquiry</button><button class="btn sm ghost" id="eCancel" type="button">Cancel</button></div>
+<div class="msg" id="fmsg" role="status"></div></div>
+<div class="bar"><input id="eSearch" placeholder="Search by title, name or mobile" aria-label="Search"><select id="eFilter" aria-label="Filter by status"><option value="">All statuses</option></select></div>
+<div id="eList"></div>
+</div>
 </main></div>
 
 <script>
@@ -117,6 +148,40 @@ var u=session&&session.user;$('authView').hidden=!!u;$('appView').hidden=!u;
 document.title=u?'SamSaarthi – Dashboard':'SamSaarthi – Sign in';
 if(u)setTimeout(function(){loadApp(u)},0)});
 SB.auth.getSession().then(function(r){if(!r.data.session){$('authView').hidden=false}});
+
+var ST={new:'New',contacted:'Contacted',site_visit:'Site visit',quotation_sent:'Quotation sent',negotiation:'Negotiation',won:'Won',lost:'Lost'},ENQ=[];
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('eFilter').innerHTML+=Object.keys(ST).map(function(k){return '<option value="'+k+'">'+ST[k]+'</option>'}).join('');
+function tab(n){['Dash','Enq'].forEach(function(x){$('v'+x).hidden=x!==n;$('t'+x).setAttribute('aria-selected',x===n)});if(n==='Enq')loadEnq();else refreshCounts()}
+$('tDash').onclick=function(){tab('Dash')};$('tEnq').onclick=function(){tab('Enq')};
+async function refreshCounts(){var c=await Promise.all([cnt('customers'),cnt('enquiries'),cnt('quotations'),cnt('followups')]);['k1','k2','k3','k4'].forEach(function(k,i){$(k).textContent=c[i]})}
+async function loadEnq(){var r=await SB.from('enquiries').select('id,title,status,budget,created_at,customers(name,phone,city)').order('created_at',{ascending:false});
+if(r.error){$('eList').textContent='Could not load enquiries. Please refresh.';return}ENQ=r.data;renderEnq()}
+function renderEnq(){var q=$('eSearch').value.trim().toLowerCase(),f=$('eFilter').value;
+var a=ENQ.filter(function(e){var c=e.customers||{};return(!f||e.status===f)&&(!q||(e.title+' '+(c.name||'')+' '+(c.phone||'')).toLowerCase().indexOf(q)>-1)});
+if(!a.length){$('eList').innerHTML='<p class="muted">'+(ENQ.length?'No enquiries match.':'No enquiries yet. Add your first one.')+'</p>';return}
+$('eList').innerHTML=a.map(function(e){var c=e.customers||{};return '<div class="er"><div><b>'+esc(e.title)+'</b><small>'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+(c.city?' · '+esc(c.city):'')+(e.budget?' · ₹'+Number(e.budget).toLocaleString('en-IN'):'')+'</small></div><select data-id="'+e.id+'" aria-label="Status">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===e.status?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select></div>'}).join('')}
+$('eSearch').oninput=renderEnq;$('eFilter').onchange=renderEnq;
+$('eList').onchange=async function(ev){var id=ev.target.getAttribute('data-id');if(!id)return;
+var r=await SB.from('enquiries').update({status:ev.target.value}).eq('id',id);
+if(r.error){alert('Could not update status.');loadEnq()}else{ENQ.forEach(function(e){if(e.id===id)e.status=ev.target.value})}};
+$('eNew').onclick=function(){$('eForm').hidden=false;setMsg($('fmsg'),'');$('cn').focus()};
+$('eCancel').onclick=function(){$('eForm').hidden=true};
+$('eSave').onclick=async function(){
+var n=$('cn').value.trim(),t=$('et').value.trim(),b=$('eb').value.trim().replace(/,/g,''),ph=$('cp').value.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,'');
+if(n.length<2)return setMsg($('fmsg'),'Enter the customer name.','err');
+if(t.length<2)return setMsg($('fmsg'),'Enter an enquiry title.','err');
+if(ph&&!/^[6-9]\d{9}$/.test(ph))return setMsg($('fmsg'),'Enter a valid 10-digit Indian mobile number.','err');
+var em=$('ce').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return setMsg($('fmsg'),'Enter a valid email address.','err');
+if(b&&(isNaN(b)||Number(b)<0))return setMsg($('fmsg'),'Budget must be a number.','err');
+if(!wsId)return setMsg($('fmsg'),'Workspace not ready. Please refresh.','err');
+$('eSave').disabled=true;setMsg($('fmsg'),'');
+var c=await SB.from('customers').insert({workspace_id:wsId,name:n,phone:ph||null,email:em||null,city:$('cc').value.trim()||null,source:$('cs').value||null}).select('id').single();
+if(c.error){$('eSave').disabled=false;return setMsg($('fmsg'),'Could not save. Please try again.','err')}
+var e=await SB.from('enquiries').insert({workspace_id:wsId,customer_id:c.data.id,title:t,requirement:$('er').value.trim()||null,budget:b?Number(b):null,status:'new'});
+$('eSave').disabled=false;
+if(e.error){await SB.from('customers').delete().eq('id',c.data.id);return setMsg($('fmsg'),'Could not save. Please try again.','err')}
+['cn','cp','ce','cc','cs','eb','et','er'].forEach(function(i){$(i).value=''});$('eForm').hidden=true;loadEnq()};
 </script>
 </body>
 </html>
