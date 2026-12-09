@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070B10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SamSaarthi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SamSaarthi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6' fill='none' stroke='%23F5F3EF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M67 19l12.5 7.5L67 34z' fill='%23B69A6A'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -59,16 +65,44 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);fon
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto;backdrop-filter:blur(3px)}
 .mbox{background:var(--s1);border:1px solid var(--line);border-radius:20px;width:100%;max-width:580px;max-height:90vh;overflow:auto;padding:24px;animation:pop .2s}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:10px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-#toasts{position:fixed;right:16px;bottom:24px;display:flex;flex-direction:column;gap:8px;z-index:60}
+#toasts{position:fixed;right:16px;bottom:88px;display:flex;flex-direction:column;gap:8px;z-index:60}
 .toast{background:var(--ac);color:var(--acd);font-weight:700;padding:11px 16px;border-radius:12px;animation:up .3s;box-shadow:0 10px 30px -10px rgba(184,255,60,.6)}
 .cf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:70;animation:boom .9s ease-out forwards}
 @keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}@keyframes up{from{transform:translateY(14px);opacity:0}}@keyframes pop{from{transform:scale(.96);opacity:0}}
 @media(max-width:860px){#appView{grid-template-columns:1fr}.side{display:none}.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
 .mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.main{padding-top:20px}
 .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(14,20,28,.96);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:20;backdrop-filter:blur(8px)}
-.bottom .nb{flex-direction:column;gap:3px;font-size:11px;padding:6px 2px;text-align:center;flex:1;width:auto}#toasts{bottom:84px}
+.bottom .nb{flex-direction:column;gap:3px;font-size:11px;padding:6px 2px;text-align:center;flex:1;width:auto}#toasts{bottom:150px}
 .it{flex-direction:column;align-items:flex-start}.rr{justify-content:flex-start}.fg{grid-template-columns:1fr}.fr{grid-template-columns:90px 1fr 34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nb{position:relative}.bdg{background:var(--bad);color:#fff;font:700 11px Inter,sans-serif;border-radius:99px;padding:1px 7px;margin-left:auto;font-style:normal}@media(max-width:860px){.bottom .bdg{position:absolute;top:0;left:calc(50% + 4px);margin:0;padding:0 5px}}
+
+/* help widget */
+#helpW{position:fixed;right:18px;bottom:18px;z-index:55;font-family:Inter,system-ui,sans-serif}
+#helpW .hb{background:var(--ac);color:var(--acd);border:0;border-radius:99px;padding:12px 18px;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(184,255,60,.55);transition:transform .15s}
+#helpW .hb:hover{transform:translateY(-2px)}
+#helpW .hp{position:absolute;right:0;bottom:58px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 130px));background:var(--s1,var(--surface));border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);overflow:hidden;animation:hpop .2s;color:var(--ink)}
+#helpW .hp[hidden]{display:none}
+#helpW .hh{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+#helpW .hh b{display:block;font:700 15px Manrope,sans-serif}#helpW .hh span{font-size:12px;color:var(--mut,var(--muted))}
+#helpW .hav{width:36px;height:36px;border-radius:50%;background:var(--ac);color:var(--acd);display:grid;place-items:center;font:800 16px Manrope,sans-serif;flex:none}
+#helpW .hx{margin-left:auto;background:none;border:0;color:var(--mut,var(--muted));font-size:16px;cursor:pointer}
+#helpW .hm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+#helpW .hb2{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+#helpW .hb2.b{background:var(--s2,var(--soft));align-self:flex-start;border-bottom-left-radius:4px}
+#helpW .hb2.u{background:var(--ac);color:var(--acd);align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+#helpW .hc{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#helpW .hc button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}#helpW .hc button:hover{border-color:var(--ac);color:var(--ac)}
+#helpW .hf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#helpW .hf input{flex:1;background:var(--s2,var(--soft));border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font:inherit;font-size:14px;min-width:0}
+#helpW .hf button{background:var(--ac);color:var(--acd);border:0;border-radius:10px;width:42px;cursor:pointer;font-weight:700}
+#helpW .hn{font-size:11px;color:var(--mut,var(--muted));text-align:center;padding:0 12px 10px}
+@keyframes hpop{from{transform:scale(.96);opacity:0}}
+@media(max-width:860px){#helpW.app{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+body.pre{--ac:#2DB7FF;--acd:#001018;--gold:#FFCB3D}
+body.pre #helpW .hb{box-shadow:0 10px 30px -8px rgba(45,183,255,.55)}
+#authView{background:radial-gradient(700px 340px at 50% -8%,rgba(45,183,255,.18),transparent)}#authView .acard{border-color:#16314a;box-shadow:0 30px 80px -40px rgba(45,183,255,.35)}
+.gpill{display:inline-block;margin-top:18px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,203,61,.5);background:rgba(255,203,61,.1);color:var(--gold);font:600 12px Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -76,7 +110,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);fon
 
 <div id="authView" class="auth" hidden><div class="acard">
 <a class="logo" href="../" style="text-decoration:none"><svg><use href="#emb"/></svg><span class="wm">Sam<b>Saarthi</b></span></a>
-<h1 id="aTitle"></h1><p class="mut" id="aSub" style="margin:0"></p>
+<span class="gpill">Early access</span><h1 id="aTitle" style="margin-top:12px"></h1><p class="mut" id="aSub" style="margin:0"></p>
 <div id="bizW"><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
 <div id="emW"><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
 <div id="pwW"><label for="pw">Password</label><input id="pw" type="password" placeholder="At least 8 characters"></div>
@@ -106,7 +140,7 @@ var SRC=['Website','Referral','WhatsApp','Phone call','Instagram','Other'];
 var P={home:'M3 11l9-8 9 8M5 10v10h14V10',inbox:'M4 5h16v11H8l-4 4z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',bell:'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M17 5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.4 4 6'};
 var NAV=[['Home','home','Home'],['Enq','inbox','Enquiries'],['Quo','doc','Quotes'],['Fol','bell','Follow-ups'],['Ins','bars','Insights']];
 var S={uid:null,ws:null,wsName:'',admin:false,tab:'Home',c:[],e:[],q:[],f:[],cm:{},em:{},qm:{},fm:{},eq:'',es:'',qq:'',qf:''};
-var recov=false;
+var recov=false;(function(){var tp=new URLSearchParams(location.search).get('tab');if(['Home','Enq','Quo','Fol','Ins','Adm'].indexOf(tp)>-1)S.tab=tp})();
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function inrs(n){n=Number(n)||0;if(n>=1e7)return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L';return '₹'+Math.round(n).toLocaleString('en-IN')}
@@ -143,7 +177,7 @@ $('f_'+fields[0].id).focus()}
 
 /* ---------- auth ---------- */
 var mode='in';
-function showAuth(m){mode=m;$('authView').hidden=false;$('appView').hidden=true;
+function showAuth(m){document.body.classList.add('pre');mode=m;$('authView').hidden=false;$('appView').hidden=true;
 var T={in:['Welcome back','Sign in to your SamSaarthi workspace.','Sign in'],up:['Create your account','Start organising enquiries and follow-ups.','Create account'],forgot:['Reset your password','We will email you a reset link.','Send reset link'],reset:['Set a new password','Choose a new password for your account.','Update password']}[m];
 $('aTitle').textContent=T[0];$('aSub').textContent=T[1];$('go').textContent=T[2];
 $('bizW').hidden=m!=='up';$('emW').hidden=m==='reset';$('pwW').hidden=m==='forgot';$('fgt').hidden=m!=='in';
@@ -170,7 +204,7 @@ document.querySelectorAll('.out').forEach(function(b){b.onclick=function(){SB.au
 
 /* ---------- nav + data ---------- */
 function buildNav(){var it=NAV.concat(S.admin?[['Adm','users','Admin']]:[]);
-var h=it.map(function(n){return '<button class="nb" data-t="'+n[0]+'" type="button"><svg viewBox="0 0 24 24"><path d="'+P[n[1]]+'"/></svg><span>'+n[2]+'</span></button>'}).join('');$('sideNav').innerHTML=h;$('botNav').innerHTML=h}
+var h=it.map(function(n){return '<button class="nb" data-t="'+n[0]+'" type="button"><svg viewBox="0 0 24 24"><path d="'+P[n[1]]+'"/></svg><span>'+n[2]+'</span><em class="bdg" hidden></em></button>'}).join('');$('sideNav').innerHTML=h;$('botNav').innerHTML=h}
 function go(t){S.tab=t;document.querySelectorAll('.nb[data-t]').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-t')===t?'page':'false')});render();window.scrollTo(0,0)}
 async function loadAll(){
 var r=await Promise.all([
@@ -180,15 +214,15 @@ SB.from('quotations').select('id,amount,status,sent_on,valid_until,notes,enquiry
 SB.from('followups').select('id,due_at,note,done,done_at,customer_id,quotation_id,created_at').order('due_at',{ascending:true})]);
 if(r.some(function(x){return x.error})){toast('Could not load data. Please refresh.');return}
 S.c=r[0].data;S.e=r[1].data;S.q=r[2].data;S.f=r[3].data;
-['c','e','q','f'].forEach(function(k){var m={};S[k].forEach(function(o){m[o.id]=o});S[k+'m']=m});render()}
-async function boot(u){S.uid=u.id;$('who').textContent=u.email;
+['c','e','q','f'].forEach(function(k){var m={};S[k].forEach(function(o){m[o.id]=o});S[k+'m']=m});render();updBadges();checkDue()}
+async function boot(u){S.uid=u.id;S.email=u.email;$('who').textContent=u.email;
 var w=await SB.from('workspaces').select('id,name').limit(1).maybeSingle();if(w.data){S.ws=w.data.id;S.wsName=w.data.name}
-var a=await SB.rpc('is_admin');S.admin=a.data===true;buildNav();go(S.tab);await loadAll()}
+var a=await SB.rpc('is_admin');S.admin=a.data===true;buildNav();go(S.tab);regSW();initPush();await loadAll();if(!window.ssT){window.ssT=setInterval(checkDue,30000)}if(S.admin){pollTix();setInterval(pollTix,60000)}}
 SB.auth.onAuthStateChange(function(ev,session){
 if(ev==='PASSWORD_RECOVERY'){recov=true;showAuth('reset');return}
 var u=session&&session.user;if(recov)return;
 if(!u){S.uid=null;showAuth('in');return}
-$('authView').hidden=true;$('appView').hidden=false;if(S.uid!==u.id)setTimeout(function(){boot(u)},0)});
+document.body.classList.remove('pre');$('authView').hidden=true;$('appView').hidden=false;if(S.uid!==u.id)setTimeout(function(){boot(u)},0)});
 SB.auth.getSession().then(function(r){if(!r.data.session&&!recov)showAuth('in')});
 
 /* ---------- helpers: status, buckets, game ---------- */
@@ -217,10 +251,11 @@ $('view').innerHTML='<div class="head"><div><h1>Namaste, '+esc(S.wsName)+'</h1><
 '<div class="grid g4">'+kpi('Open pipeline',open.reduce(function(a,q){return a+Number(q.amount)},0),'c')+kpi('Quotes pending',open.length,'n')+kpi('Follow-ups due',due.length,'n')+kpi('Win rate',dn+ls?dn/(dn+ls)*100:0,'p')+'</div>'+
 '<div class="grid g2"><div class="card"><h3 style="margin-bottom:10px">Today’s follow-ups</h3>'+(due.length?due.map(function(f){return fRow(f,true)}).join(''):'<div class="empty">All caught up 🎉<br>Nothing is due today.</div>')+'</div>'+
 '<div class="card"><h3 style="margin-bottom:12px">Badges</h3><div class="bds">'+g.badges.map(function(b){return '<div class="bd'+(b[2]?' on':'')+'"><b>'+b[0]+'</b>'+b[1]+'</div>'}).join('')+'</div></div></div>'+
-'<div class="card"><h3>Account and support access</h3><p class="mut" id="supText" style="margin:6px 0 0">Our team cannot see your customer data unless you allow it.</p><div class="row"><button class="btn g" id="supOn" type="button">Allow for 3 days</button><button class="btn g" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg"></div><div id="audit" class="s"></div></div>';
+'<div class="card"><h3>Account and support access</h3><p class="mut" id="supText" style="margin:6px 0 0">Our team cannot see your customer data unless you allow it.</p><div class="row"><button class="btn g" id="ntBtn" type="button">Enable phone reminders</button></div><div class="s" id="ntHint" style="margin-top:6px">Get follow-up reminders on your phone, even when SamSaarthi is closed.</div><div class="row"><button class="btn g" id="supOn" type="button">Allow for 3 days</button><button class="btn g" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg"></div><div id="audit" class="s"></div><div id="mytix" class="s"></div></div>';
 setTimeout(function(){document.querySelectorAll('[data-w]').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})},60);
+$('ntBtn').onclick=togglePush;pushLabel();
 $('supOn').onclick=async function(){var r=await SB.rpc('grant_support_access',{ws:S.ws,days:3});setMsg($('smsg'),r.error?'Could not turn on support access.':'Support access is on for 3 days.',r.error?'err':'ok');supInfo()};
-$('supOff').onclick=async function(){var r=await SB.rpc('revoke_support_access',{ws:S.ws});setMsg($('smsg'),r.error?'Could not turn off support access.':'Support access is off.',r.error?'err':'ok');supInfo()};supInfo()}
+$('supOff').onclick=async function(){var r=await SB.rpc('revoke_support_access',{ws:S.ws});setMsg($('smsg'),r.error?'Could not turn off support access.':'Support access is off.',r.error?'err':'ok');supInfo()};supInfo();myTix()}
 async function supInfo(){var g=await SB.from('support_grants').select('expires_at').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(1);
 if($('supText'))$('supText').textContent=g.data&&g.data.length?'Support access is ON until '+new Date(g.data[0].expires_at).toLocaleString('en-IN')+'. You can turn it off any time.':'Our team cannot see your customer data unless you allow it. Turn it on for a few days only if you need help.';
 var a=await SB.from('audit_log').select('action,reason,created_at').eq('workspace_id',S.ws).order('created_at',{ascending:false}).limit(5);
@@ -256,7 +291,7 @@ $('view').innerHTML='<div class="head"><div><h1>Insights</h1><p class="mut">How 
 '<div class="card"><h3 style="margin-bottom:10px">Which source works best</h3>'+(rows.length?'<table><tr><th>Source</th><th class="r">Enquiries</th><th class="r">Won</th></tr>'+rows.map(function(s){return '<tr><td>'+esc(s)+'</td><td class="r">'+src[s].n+'</td><td class="r">'+src[s].w+'</td></tr>'}).join('')+'</table>':'<div class="empty">No data yet.</div>')+'</div></div>'+
 '<div class="grid g4">'+kpi('Average quotation',avg,'c')+kpi('Follow-ups completed',fr,'p')+kpi('Overdue follow-ups',S.f.filter(function(f){return bucket(f)==='over'}).length,'n')+kpi('Customers',S.c.length,'n')+'</div>'}
 
-async function rAdm(){$('view').innerHTML='<div class="head"><div><h1>Admin</h1><p class="mut">Account-level view. Customer data opens only with user permission or logged emergency access.</p></div></div><div id="adm" class="card"><div class="empty">Loading…</div></div>';
+async function rAdmUsers(){$('view').innerHTML='<div class="head"><div><h1>Admin</h1><p class="mut">Account-level view. Customer data opens only with user permission or logged emergency access.</p></div></div><div id="adm" class="card"><div class="empty">Loading…</div></div>';
 var r=await SB.rpc('admin_user_list');if(r.error){$('adm').innerHTML='<div class="empty">Not authorised.</div>';return}
 var u=r.data,wk=Date.now()-7*864e5,nw=u.filter(function(x){return new Date(x.signed_up_at)>wk}).length;
 $('adm').innerHTML='<div class="sum"><span class="pill ok">Users <b>'+u.length+'</b></span><span class="pill">New in 7 days <b>'+nw+'</b></span></div><table><tr><th>Business</th><th>Signed up</th><th class="r">Cust</th><th class="r">Enq</th><th class="r">Quo</th><th class="r">F-ups</th><th></th></tr>'+
@@ -295,9 +330,9 @@ function folForm(f,cid){if(!S.c.length)return toast('Add an enquiry first.');
 var d=new Date(Date.now()+864e5);d.setHours(10,0,0,0);
 var v=f?{fc:f.customer_id,fq:f.quotation_id,fd:lcl(f.due_at),fn:f.note}:{fc:cid||S.c[0].id,fd:lcl(d)};
 formModal(f?'Edit follow-up':'New follow-up',[{id:'fc',l:'Customer *',w:1,o:S.c.map(function(c){return [c.id,c.name]})},{id:'fq',l:'Quotation (optional, sets the customer)',w:1,o:[['','None']].concat(S.q.map(function(q){return [q.id,cn(q.customer_id)+' · '+inr(q.amount)]}))},{id:'fd',l:'Due date and time *',ty:'datetime-local'},{id:'fn',l:'Note',ph:'e.g. Ask about decision'}],v,async function(x){
-if(!x.fd)return 'Choose a due date and time.';var q=S.qm[x.fq],o={customer_id:q?q.customer_id:x.fc,quotation_id:x.fq||null,due_at:new Date(x.fd).toISOString(),note:x.fn||null},r;
+var np=notifPerm();if(!x.fd)return 'Choose a due date and time.';var q=S.qm[x.fq],o={customer_id:q?q.customer_id:x.fc,quotation_id:x.fq||null,due_at:new Date(x.fd).toISOString(),note:x.fn||null,pushed_at:null},r;
 if(f)r=await SB.from('followups').update(o).eq('id',f.id);else{o.workspace_id=S.ws;r=await SB.from('followups').insert(o)}
-if(r.error)return 'Could not save. Please try again.';await loadAll();return null})}
+if(r.error)return 'Could not save. Please try again.';askDone(await np);await loadAll();return null})}
 function openCust(id){var c=S.cm[id];if(!c)return;
 var es=S.e.filter(function(e){return e.customer_id===id}),qs=S.q.filter(function(q){return q.customer_id===id}),fs=S.f.filter(function(f){return f.customer_id===id});
 var L=function(t,a){return '<h4>'+t+' ('+a.length+')</h4>'+(a.length?a.map(function(x){return '<div class="it"><div>'+x[0]+'</div><div class="s">'+x[1]+'</div></div>'}).join(''):'<div class="s">None yet</div>')};
@@ -330,6 +365,7 @@ else if(a==='msg')msgModal(o)}
 document.addEventListener('click',function(ev){var t=ev.target;
 if(t.closest('#mx'))return closeModal();
 var n=t.closest('.nb[data-t]');if(n)return go(n.getAttribute('data-t'));
+var tx=t.closest('[data-tix]');if(tx)return tixAct(tx);
 var ad=t.closest('[data-adm]');if(ad){var x=S.users[+ad.getAttribute('data-i')];if(ad.getAttribute('data-adm')==='view')admView(x);
 else{var why=prompt('Reason for emergency access (min 10 characters). The user can see this in their access log:');if(why)SB.rpc('admin_open_emergency_access',{ws:x.workspace_id,reason:why,minutes:60}).then(function(r){if(r.error)toast(r.error.message);else{toast('Access open for 60 minutes');rAdm()}})}return}
 var b=t.closest('[data-a]');if(b){ev.preventDefault();return act(b.getAttribute('data-a'),b.getAttribute('data-k'),b.getAttribute('data-id'),b)}
@@ -340,6 +376,130 @@ if(r.error){toast('Could not update status.');return loadAll()}
 if(k==='e'&&s.value==='won'){var p=s.getBoundingClientRect();boom(p.left+p.width/2,p.top);toast('+50 XP · Deal won! 🎉')}
 else if(k==='q'&&s.value==='accepted'){var p2=s.getBoundingClientRect();boom(p2.left+p2.width/2,p2.top);toast('Quotation accepted 🎉')}
 loadAll()});
+
+
+/* ---------- phone push (Android and iPhone) ---------- */
+var VAPID_PUBLIC='PASTE_VAPID_PUBLIC_KEY_HERE';
+function pushReady(){return 'serviceWorker' in navigator&&'PushManager' in window&&VAPID_PUBLIC.indexOf('PASTE')!==0}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function b64u(s){var p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function swReady(){return Promise.race([navigator.serviceWorker.ready,new Promise(function(_,j){setTimeout(function(){j(new Error('sw'))},4000)})])}
+async function initPush(){if(!pushReady())return;try{var r=await swReady(),s=await r.pushManager.getSubscription();S.pushOn=!!s;pushLabel()}catch(e){}}
+function pushLabel(){var b=$('ntBtn');if(b)b.textContent=S.pushOn?'Turn off phone reminders':'Enable phone reminders'}
+async function subscribePush(){var r=await swReady(),s=await r.pushManager.getSubscription();
+if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
+var j=s.toJSON(),x=await SB.from('push_subscriptions').upsert({user_id:S.uid,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:'endpoint'});
+if(x.error)throw x.error;S.pushOn=true;pushLabel()}
+async function unsubscribePush(){var r=await swReady(),s=await r.pushManager.getSubscription();
+if(s){await SB.from('push_subscriptions').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}S.pushOn=false;pushLabel()}
+function iosHelp(){openModal('<div class="mh"><h3>Get reminders on your iPhone</h3><button class="lk" id="mx" type="button">✕</button></div><p class="s" style="margin:6px 0 0">iPhone allows reminders only for apps added to the Home Screen (iOS 16.4 or newer).</p><ol class="s" style="line-height:1.9;padding-left:18px"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li><li>Open <b>SamSaarthi</b> from your Home Screen and sign in.</li><li>On Home, tap <b>Enable phone reminders</b> and allow notifications.</li></ol>')}
+async function togglePush(){
+if(isIOS()&&!isStandalone())return iosHelp();
+if(S.pushOn){try{await unsubscribePush();toast('Phone reminders turned off')}catch(e){toast('Could not turn off reminders.')}return}
+var p=await notifPerm();
+if(p==='unsupported')return toast('This browser cannot show notifications.');
+if(p!=='granted')return toast('Notifications are blocked. Allow them in your phone or browser settings.');
+if(!pushReady()){notify('Notifications are on','Tap to open Follow-ups.','test','Fol');return toast('Reminders work while SamSaarthi is open. Phone push is not set up yet.')}
+try{await subscribePush();notify('Phone reminders are on','You will be notified when a follow-up is due.','test','Fol')}catch(e){toast('Could not enable phone reminders. Please try again.')}}
+
+/* ---------- reminders, notifications, tickets ---------- */
+function regSW(){if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.go)go(e.data.go)})}}
+function notifPerm(){if(!('Notification' in window))return Promise.resolve('unsupported');if(Notification.permission!=='default')return Promise.resolve(Notification.permission);return Notification.requestPermission().then(function(p){return p},function(){return 'denied'})}
+function askDone(p){
+if(isIOS()&&!isStandalone())return toast('Reminder saved. For phone alerts, add SamSaarthi to your Home Screen (see Home).');
+if(p==='granted'){if(pushReady()&&!S.pushOn)subscribePush().catch(function(){});return toast('Reminder set. You will be notified when it is due.')}
+toast(p==='unsupported'?'Reminder saved. This browser cannot show notifications.':'Reminder saved. Allow notifications in your settings to get alerts.')}
+async function notify(title,body,tag,tab){toast(title);if(!('Notification' in window)||Notification.permission!=='granted')return;
+var o={body:body,tag:tag,icon:'icon-192.png',data:{url:new URL('./?tab='+tab,location.href).href,tab:tab}};
+try{var r=await Promise.race([navigator.serviceWorker.ready,new Promise(function(_,j){setTimeout(j,1500)})]);await r.showNotification(title,o)}
+catch(e){try{var n=new Notification(title,{body:body,tag:tag});n.onclick=function(){window.focus();go(tab)}}catch(_){}}}
+function checkDue(){if(!S.uid)return;var key='ss_n_'+S.uid,done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+var now=new Date(),nw=S.f.filter(function(f){return !f.done&&new Date(f.due_at)<=now&&!done[f.id]});
+if(nw.length){nw.forEach(function(f){done[f.id]=1});try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}
+if(S.pushOn){toast(nw.length===1?'Follow-up due: '+cn(nw[0].customer_id):nw.length+' follow-ups are due')}
+else if(nw.length===1)notify('Follow-up due: '+cn(nw[0].customer_id),(nw[0].note||'Time to follow up')+' · '+fdt(nw[0].due_at),'f'+nw[0].id,'Fol');
+else notify(nw.length+' follow-ups are due','Tap to open your follow-ups.','fmany','Fol')}
+updBadges()}
+function updBadges(){var n=S.f.filter(function(f){var b=bucket(f);return b==='over'||b==='today'}).length;
+document.querySelectorAll('.nb[data-t="Fol"] .bdg').forEach(function(e){e.textContent=n;e.hidden=!n});
+document.querySelectorAll('.nb[data-t="Adm"] .bdg').forEach(function(e){e.textContent=S.tixN||0;e.hidden=!S.tixN});
+document.title=(n?'('+n+') ':'')+'SamSaarthi'}
+async function myTix(){var r=await SB.from('support_tickets').select('id,subject,status,created_at').eq('user_id',S.uid).order('created_at',{ascending:false}).limit(3);
+if(!r.data||!r.data.length||!$('mytix'))return;$('mytix').innerHTML='<h4>Your support tickets</h4>'+r.data.map(function(x){return '<div>#'+x.id.slice(0,6).toUpperCase()+' · '+esc(x.subject)+' · '+x.status+'</div>'}).join('')}
+async function pollTix(){var r=await SB.from('support_tickets').select('id',{count:'exact',head:true}).eq('status','open');if(r.error)return;var n=r.count||0;
+if(S.tixN!=null&&n>S.tixN)notify('New support ticket','A user needs help. Tap to open Admin.','tix','Adm');
+S.tixN=n;updBadges();if(S.tab==='Adm'&&$('tix'))loadTix()}
+async function rAdm(){await rAdmUsers();var t=document.createElement('div');t.id='tix';t.className='card';t.style.marginBottom='14px';var ad=$('adm');if(ad)ad.parentNode.insertBefore(t,ad);loadTix()}
+async function loadTix(){if(!$('tix'))return;var r=await SB.from('support_tickets').select('id,user_email,business_name,subject,description,transcript,page,status,created_at').order('created_at',{ascending:false}).limit(50);
+if(r.error){$('tix').innerHTML='<div class="empty">Could not load tickets.</div>';return}S.tix=r.data;var open=r.data.filter(function(x){return x.status==='open'}).length;
+$('tix').innerHTML='<h3 style="margin-bottom:8px">Support tickets <span class="pill '+(open?'bad':'ok')+'">'+open+' open</span></h3>'+(r.data.length?r.data.map(function(x,i){return '<div class="it"><div><div class="t">'+esc(x.subject)+'</div><div class="s">'+esc(x.business_name||'')+' · '+esc(x.user_email||'')+' · '+fdt(x.created_at)+' · #'+x.id.slice(0,6).toUpperCase()+(x.page?' · from '+esc(x.page):'')+'</div></div><div class="rr"><span class="pill '+(x.status==='open'?'bad':'ok')+'">'+x.status+'</span><button class="lk" data-tix="view" data-i="'+i+'" type="button">View chat</button><a class="lk" href="mailto:'+esc(x.user_email||'')+'?subject='+encodeURIComponent('Re: '+x.subject)+'">Reply by email</a><button class="lk" data-tix="'+(x.status==='open'?'res':'reopen')+'" data-i="'+i+'" type="button">'+(x.status==='open'?'Resolve':'Reopen')+'</button></div></div>'}).join(''):'<div class="empty">No tickets yet.</div>')}
+async function tixAct(el){var x=S.tix[+el.getAttribute('data-i')],a=el.getAttribute('data-tix');if(!x)return;
+if(a==='view'){openModal('<div class="mh"><h3>'+esc(x.subject)+'</h3><button class="lk" id="mx" type="button">✕</button></div><p class="s">'+esc(x.business_name||'')+' · '+esc(x.user_email||'')+'</p><h4>Conversation</h4>'+(x.transcript||[]).map(function(m){return '<div class="s" style="margin:6px 0"><b style="color:var(--ink)">'+(m.r==='u'?'User':'Shraddha')+':</b> '+esc(m.t)+'</div>'}).join(''));return}
+var r=await SB.from('support_tickets').update({status:a==='res'?'resolved':'open',resolved_at:a==='res'?new Date().toISOString():null}).eq('id',x.id);
+if(r.error)toast('Could not update ticket.');else{toast(a==='res'?'Ticket resolved':'Ticket reopened');pollTix();loadTix()}}
+</script>
+<script>
+window.HELP={mode:'app',kb:[
+['Add an enquiry',['add enquiry','new enquiry','create enquiry','add lead','new lead','add customer','enquiry add','naya enquiry'],'Go to Enquiries and tap “+ New enquiry”. Customer name and enquiry title are required. If the customer already exists, pick them under “Existing customer” so no duplicate is created.'],
+['Edit or delete',['edit','delete','remove','update enquiry','change enquiry','hatana','badalna'],'On Enquiries, Quotes and Follow-ups, each row has Edit and Delete. Deleting an enquiry keeps the customer record.'],
+['Change status',['status','stage','won','lost','pipeline status'],'Use the status dropdown on any enquiry or quotation row. Marking an enquiry Won earns 50 XP.'],
+['Customer profile',['profile','customer detail','history','customer page'],'Tap any customer’s name to see all their enquiries, quotations and follow-ups in one place. You can add a follow-up from there too.'],
+['Quotations',['quotation','quote','amount','proposal','estimate','expired','valid'],'Open Quotes and tap “+ New quotation”. Choose the enquiry, enter the amount and status, and optionally the sent and valid-until dates. Open quotations past their valid-until date show an Expired tag.'],
+['Follow-ups',['follow up','followup','follow-up','schedule','overdue','due date'],'Open Follow-ups and tap “+ New follow-up”. Pick the customer, optionally a quotation, and the due date and time. Overdue ones show in red and on your Home screen.'],
+['Reminders and notifications',['reminder','notification','notify','alert','remind','notification nahi','popup','not getting'],'When you save a follow-up, allow notifications when your browser asks. You are notified when it is due, and tapping the notification opens Follow-ups. Notifications work while SamSaarthi is open in your browser, a background tab is fine. If you see none, allow notifications for this site in your browser settings, or tap “Enable phone reminders” on Home. On iPhone, first add SamSaarthi to your Home Screen from Safari (Share, then Add to Home Screen), open it from there, and then enable reminders.'],
+['Message drafts',['message','whatsapp','draft','template','copy message','hinglish'],'On a follow-up, tap “Draft message”. Choose English or Hinglish and a message type, edit it, then copy it or open it in WhatsApp. SamSaarthi never sends messages by itself. You always review and send.'],
+['Insights',['insight','report','analytics','conversion','win rate','pipeline','funnel','source'],'The Insights tab shows conversion, win rate, open pipeline value, your enquiry funnel and which source brings the most wins.'],
+['XP and levels',['xp','level','badge','streak','points'],'You earn XP for adding enquiries (2), sending quotations (5), finishing follow-ups (10) and winning deals (50). Your level, streak and badges are on Home.'],
+['Privacy and support access',['privacy','support access','my data','who can see','secure','security','safe'],'Each business can only see its own data. Our team cannot view your customer data unless you allow support access on Home for a few days, or in a logged emergency. You can switch it off any time.'],
+['Password and sign in',['password','forgot','reset','login','log in','sign in','sign-in','locked'],'On the sign-in page, tap “Forgot password?” and enter your email to get a reset link. If you just signed up, confirm your email first and check your spam folder.'],
+['Confirmation email',['confirm','verification','not received','spam','link expired','email not'],'Check your spam folder for the confirmation email. If the link expired, try “Forgot password?” with the same email.'],
+['Delete account or export data',['delete account','close account','export','download data','backup'],'Account deletion and data export are not self-service yet. Tap “Talk to the team” and I will raise a ticket for it.'],
+['Pricing',['price','pricing','cost','plan','payment','charge','free'],'SamSaarthi is in early access. The proposed prices are ₹499 and ₹999 a month, and no payment is collected right now.'],
+['Mobile',['mobile','phone','android','iphone','install','home screen'],'SamSaarthi works in your phone’s browser. There is no store app yet. On Android, use “Add to Home screen” in your browser menu for quick access.'],
+['Something is not working',['bug','error','not working','broken','stuck','slow','blank','crash','issue','problem'],'Try refreshing the page once. If it still fails, tell me which screen you were on and what you saw.']
+],sug:['Add an enquiry','Set a reminder','Draft a message'],em:'',
+needEmail:function(){return !S.uid},email:function(){return S.uid?S.email:this.em},setEmail:function(v){this.em=v},
+raise:async function(d){var id=null;
+if(S.uid&&S.ws){var r=await SB.from('support_tickets').insert({workspace_id:S.ws,user_id:S.uid,user_email:S.email,business_name:S.wsName,subject:d.subject,description:d.description,transcript:d.transcript,page:S.tab}).select('id').single();if(!r.error)id=r.data.id.slice(0,6).toUpperCase()}
+var m=await mailAdmin('New support ticket'+(S.wsName?' – '+S.wsName:''),{name:S.wsName||'Visitor',email:this.email(),ticket:id||'not saved',page:S.tab,issue:d.description,chat:d.transcript.map(function(x){return (x.r==='u'?'User: ':'Shraddha: ')+x.t}).join('\n')});
+if(!id&&m&&m.success)id=Math.random().toString(36).slice(2,8).toUpperCase();return id}};
+</script>
+<script>
+(function(){
+var H=window.HELP,msgs=[],users=[],tries=0,phase='chat',force=false,raised=false,last=null,opened=false,E=function(i){return document.getElementById(i)};
+window.mailAdmin=function(subject,f){return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'852a8ff3-15fd-411a-ad9d-f56f103fc6ea',subject:subject,from_name:'SamSaarthi support'},f))}).then(function(r){return r.json()}).catch(function(){return {}})};
+var root=document.createElement('div');root.id='helpW';root.className=H.mode;
+root.innerHTML='<button class="hb" id="hbtn" type="button" aria-expanded="false">💬 Need help?</button><div class="hp" id="hpanel" hidden role="dialog" aria-label="Help from Shraddha"><div class="hh"><div class="hav">S</div><div><b>Shraddha</b><span>SamSaarthi virtual assistant</span></div><button class="hx" id="hclose" type="button" aria-label="Close">✕</button></div><div class="hm" id="hmsgs" aria-live="polite"></div><div class="hc" id="hchips"></div><div class="hf"><input id="hin" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button id="hsend" type="button" aria-label="Send">➤</button></div><div class="hn">Automated assistant. If I cannot solve it, I will pass it to the team.</div></div>';
+document.body.appendChild(root);
+function add(r,t){msgs.push({r:r,t:t});var d=document.createElement('div');d.className='hb2 '+r;d.textContent=t;E('hmsgs').appendChild(d);E('hmsgs').scrollTop=1e9}
+function chips(a){var c=E('hchips');c.innerHTML='';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=x[1];c.appendChild(b)})}
+function find(q){q=q.toLowerCase();var best=null,bs=0;H.kb.forEach(function(e){var s=0;e[1].forEach(function(k){if(q.indexOf(k)>-1)s+=k.length>6?2:1});if(s>bs){bs=s;best=e}});return bs>0?best:null}
+function menu(){chips(H.sug.map(function(s){return [s,function(){add('u',s);handle(s)}]}).concat([['Talk to the team',talk]]))}
+function show(e){last=e;add('b',e[2]);chips([['Yes, thanks',yes],['No, still stuck',no]])}
+function yes(){add('u','Yes, thanks');add('b','Glad I could help. Ask me anything else.');tries=0;phase='chat';force=false;menu()}
+function no(){add('u','No, still stuck');tries++;if(tries>=2){ticket();return}phase='ask';add('b','Sorry about that. Please describe what happened: what you tapped and what you saw.');chips([['Talk to the team',talk]])}
+function talk(){add('u','Talk to the team');if(!users.length){force=true;phase='ask';add('b','Please describe your issue in one message, and I will raise a ticket for the team.');chips([]);return}ticket()}
+function handle(v){users.push(v);
+if(phase==='email'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){add('b','That does not look like an email address. Please type it again.');users.pop();return}H.setEmail(v);ticket();return}
+if(force){ticket();return}
+var e=find(phase==='ask'?users.slice(-2).join(' '):v);
+if(e&&e!==last){show(e);return}
+if(phase==='ask'){ticket();return}
+phase='ask';tries=1;add('b','I am not sure about that one yet. Could you tell me a little more?');chips([['Talk to the team',talk]])}
+async function ticket(){if(raised)return;
+if(H.needEmail()&&!H.email()){phase='email';add('b','I will pass this to the team. Please type your email address so they can reply.');chips([]);return}
+raised=true;chips([]);add('b','Raising a ticket for you…');
+var id=null;try{id=await H.raise({subject:(users[0]||'Help request').slice(0,80),description:users.join('\n'),transcript:msgs.slice(-30)})}catch(e){}
+if(!id){raised=false;add('b','Sorry, I could not raise the ticket just now. Please email samsaarthiorg@gmail.com and the team will help.');return}
+add('b','Ticket #'+id+' is raised and the team has been notified. They will reply to '+H.email()+'.');
+raised=false;users=[];tries=0;phase='chat';force=false;last=null;chips([['Ask something else',menu]])}
+function send(){var v=E('hin').value.trim();if(!v)return;E('hin').value='';add('u',v);handle(v)}
+E('hsend').onclick=send;E('hin').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+function toggle(o){E('hpanel').hidden=!o;E('hbtn').setAttribute('aria-expanded',o);if(o){if(!opened){opened=true;add('b','Hi, I am Shraddha, SamSaarthi’s virtual assistant. How can I help you today?');menu()}E('hin').focus()}}
+E('hbtn').onclick=function(){toggle(E('hpanel').hidden)};E('hclose').onclick=function(){toggle(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!E('hpanel').hidden)toggle(false)});
+})();
 </script>
 </body>
 </html>
