@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SamSaarthi – Lead and quotation management for Indian small businesses</title>
 <meta name="description" content="SamSaarthi helps small businesses organise enquiries, track quotations and follow up on time. Join the early-access programme.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M64 20l16 9-16 9z' fill='%23B69A6A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6' fill='none' stroke='%23F5F3EF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M67 19l12.5 7.5L67 34z' fill='%23B69A6A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142B49;--navy2:#263E59;--gold:#B69A6A;--bg:#F5F3EF;--surface:#fff;--soft:#F6F7F9;--ink:#142B49;--muted:#4d5e73;--line:#dcd7cc;--cut:var(--bg);--goldtx:#8a7040;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--soft:#1b3556;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--goldtx:#d9c49a}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--soft:#1b3556;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--goldtx:#d9c49a}
+:root{--navy:#0E141C;--navy2:#141C27;--gold:#FFCB3D;--ac:#2DB7FF;--acd:#001018;--bg:#070B10;--surface:#0E141C;--soft:#141C27;--ink:#EAF0F7;--muted:#8C9DB2;--line:#1F2B3A;--cut:var(--bg);--goldtx:#FFCB3D;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -27,11 +25,10 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:700;max-width:7
 .btn:hover{background:var(--navy2)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#142B49}.btn.gold:hover{background:#c7ac7b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost):not(.gold){background:var(--gold);border-color:var(--gold);color:#142B49}}
-.logo{display:inline-flex;align-items:center;gap:14px;color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:14px;color:#F5F3EF}
 .logo svg.em{width:44px;height:44px;flex:none}
 .logo .div{width:1px;align-self:stretch;background:currentColor;opacity:.4}
-.wm{font-weight:800;font-size:22px;line-height:1.1}
+.wm{font-weight:500;font-size:23px;line-height:1.1;letter-spacing:.005em}.wm b{font-weight:800}
 .tag{font:500 11.5px/1.3 Inter,sans-serif;color:var(--muted);margin-top:3px}
 .logo.light{color:#fff;--cut:#0e1d33}.logo.light .tag{color:#d8cfbd}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -121,7 +118,6 @@ details p{color:var(--muted);padding:0 28px 18px 0;max-width:760px}
 .form input,.form select{font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .form [aria-invalid=true]{border-color:#b3382c}
 .err{color:#b3382c;font-size:12.5px;min-height:0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff9d92}}
 .chk{display:flex;gap:10px;font-size:13.5px;color:var(--muted);align-items:flex-start}.chk input{width:auto;margin-top:4px}
 #res{grid-column:1/-1;font-size:14.5px}
 #res.ok{border:1px solid var(--gold);border-left-width:3px;background:var(--soft);padding:14px;border-radius:6px}
@@ -141,13 +137,65 @@ footer h4{color:#fff;font:700 14px Manrope;margin:0 0 12px}footer a{display:bloc
 footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-top:8px}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* black + neon blue + neon gold */
+.chip{background:rgba(255,203,61,.1);border-color:rgba(255,203,61,.5);color:#FFCB3D}
+.xp span:last-of-type{color:var(--gold);font-weight:600}
+.gpill{display:inline-block;margin-bottom:18px;padding:4px 14px;border-radius:99px;border:1px solid rgba(255,203,61,.5);background:rgba(255,203,61,.1);color:var(--gold);font:600 13px Inter,sans-serif;box-shadow:0 0 24px -6px rgba(255,203,61,.45)}
+nav a,nav .btn{white-space:nowrap}nav{gap:22px}
+@media(max-width:1240px){header .logo .tag{display:none}}
+
+.hero{background:radial-gradient(760px 340px at 78% -6%,rgba(45,183,255,.11),transparent)}
+.hl{color:var(--ac)}
+header{background:rgba(7,11,16,.86);backdrop-filter:blur(10px)}
+.btn{background:var(--ac);border-color:var(--ac);color:var(--acd);font-weight:700;border-radius:10px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{background:#6cd0ff;transform:translateY(-1px);box-shadow:0 8px 28px -8px rgba(45,183,255,.55)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:transparent;border-color:var(--ac);box-shadow:none}
+.btn.gold{background:var(--ac);border-color:var(--ac);color:var(--acd)}.btn.gold:hover{background:#6cd0ff}
+.dash{border-color:#16314a;box-shadow:0 30px 70px -30px rgba(45,183,255,.25);border-radius:16px}
+.chip{background:rgba(45,183,255,.1);border-color:rgba(45,183,255,.4)}
+.xp{margin:0 18px 12px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}.xp .ob{flex-basis:100%}
+.ob i{background:var(--ac)}.cal .on{background:var(--ac);color:var(--acd)}
+.card,.plan{border-radius:16px}.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:rgba(45,183,255,.4)}
+.alt .card{background:var(--bg)}
+.phone{border-color:#1F2B3A;box-shadow:0 30px 70px -30px rgba(45,183,255,.22)}.phone .top{background:#141C27;color:var(--ink)}
+.dark{background:#0B1118;color:var(--ink);border-block:1px solid var(--line)}.dark .card{background:#141C27;border-color:var(--line)}
+.plan.feat{background:#08131C;color:var(--ink);border-color:rgba(45,183,255,.5);box-shadow:0 20px 60px -30px rgba(45,183,255,.35)}
+.err{color:#ff7d8a}.form{border-color:rgba(45,183,255,.35);border-radius:18px}.form [aria-invalid=true]{border-color:#ff7d8a}
+.fd{border-radius:16px}.fd .av{background:#141C27;color:var(--ac);border-color:var(--ac)}
+footer{background:#05080C}footer .c{border-color:var(--line)}.logo.light{--cut:#05080C}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s,border-color .2s}.rv.in{opacity:1;transform:none}.card.rv.in:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* help widget */
+#helpW{position:fixed;right:18px;bottom:18px;z-index:55;font-family:Inter,system-ui,sans-serif}
+#helpW .hb{background:var(--ac);color:var(--acd);border:0;border-radius:99px;padding:12px 18px;font:700 14px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(45,183,255,.55);transition:transform .15s}
+#helpW .hb:hover{transform:translateY(-2px)}
+#helpW .hp{position:absolute;right:0;bottom:58px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 130px));background:var(--s1,var(--surface));border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);overflow:hidden;animation:hpop .2s;color:var(--ink)}
+#helpW .hp[hidden]{display:none}
+#helpW .hh{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+#helpW .hh b{display:block;font:700 15px Manrope,sans-serif}#helpW .hh span{font-size:12px;color:var(--mut,var(--muted))}
+#helpW .hav{width:36px;height:36px;border-radius:50%;background:var(--ac);color:var(--acd);display:grid;place-items:center;font:800 16px Manrope,sans-serif;flex:none}
+#helpW .hx{margin-left:auto;background:none;border:0;color:var(--mut,var(--muted));font-size:16px;cursor:pointer}
+#helpW .hm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+#helpW .hb2{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+#helpW .hb2.b{background:var(--s2,var(--soft));align-self:flex-start;border-bottom-left-radius:4px}
+#helpW .hb2.u{background:var(--ac);color:var(--acd);align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+#helpW .hc{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#helpW .hc button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}#helpW .hc button:hover{border-color:var(--ac);color:var(--ac)}
+#helpW .hf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#helpW .hf input{flex:1;background:var(--s2,var(--soft));border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font:inherit;font-size:14px;min-width:0}
+#helpW .hf button{background:var(--ac);color:var(--acd);border:0;border-radius:10px;width:42px;cursor:pointer;font-weight:700}
+#helpW .hn{font-size:11px;color:var(--mut,var(--muted));text-align:center;padding:0 12px 10px}
+@keyframes hpop{from{transform:scale(.96);opacity:0}}
+@media(max-width:860px){#helpW.app{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><path d="M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6" fill="none" stroke="var(--cut)" stroke-width="7" stroke-linecap="round"/><path d="M64 20l16 9-16 9z" fill="#B69A6A"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/><circle cx="50" cy="50" r="48.7" fill="none" stroke="#B69A6A" stroke-width=".8"/><path d="M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6" fill="none" stroke="var(--cut)" stroke-width="5.6" stroke-linecap="round"/><path d="M67 19l12.5 7.5L67 34z" fill="#B69A6A"/></symbol></defs></svg>
 
 <header><div class="wrap">
-<a class="logo" href="#home" aria-label="SamSaarthi home"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></a>
+<a class="logo" href="#home" aria-label="SamSaarthi home"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">Sam<b>Saarthi</b></div><div class="tag">Guiding every opportunity forward.</div></span></a>
 <button id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#who">Who It’s For</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a><a href="app/">Sign in</a><a class="btn" href="#contact">Get Early Access</a></nav>
 </div></header>
@@ -155,7 +203,8 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 <main>
 <section class="hero" id="home"><div class="wrap">
 <div>
-<h1>Every Lead Matters. Make Every Follow-up Count.</h1>
+<span class="gpill">Early access open</span>
+<h1>Every Lead Matters. <span class="hl">Make Every Follow-up Count.</span></h1>
 <p class="sub">Managing enquiries, tracking quotations and following up with customers doesn’t have to be complicated. SamSaarthi brings everything together so you can focus on building stronger customer relationships and growing your business.</p>
 <div class="cta"><a class="btn" href="#contact">Get Early Access</a><a class="btn ghost" href="#how">Explore How It Works</a></div>
 <p class="promise">Guiding every opportunity forward.</p>
@@ -172,6 +221,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 <div class="li"><div><b>Call Mr. Mehta</b><small>Today, 4:00 pm</small></div></div>
 <div class="li"><div><b>Site visit, Shah</b><small>Tomorrow, 11:30 am</small></div></div>
 <div class="li"><div><b>Follow up, Kapoor</b><small>Wed, 10:00 am</small></div></div></div></div>
+<div class="xp"><span>🔥 4-day streak</span><span>Lv 3 · Follow-up Pro</span><div class="ob"><i style="width:62%"></i></div></div>
 <div class="msg"><b>Suggested follow-up</b><br>“Namaste Mr. Mehta, just checking whether you had a chance to review the quotation for your renovation. Happy to walk you through any details.”</div>
 </div>
 <p class="note">Illustrative product preview with sample data. The SamSaarthi application is under development.</p>
@@ -251,7 +301,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #2c4466;padding-top:20px;margin-
 </main>
 
 <footer><div class="wrap">
-<div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">SamSaarthi</div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p><p style="margin-top:12px">Mumbai, India<br><a href="mailto:samsaarthiorg@gmail.com" style="display:inline">samsaarthiorg@gmail.com</a></p></div>
+<div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">Sam<b>Saarthi</b></div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p><p style="margin-top:12px">Mumbai, India<br><a href="mailto:samsaarthiorg@gmail.com" style="display:inline">samsaarthiorg@gmail.com</a></p></div>
 <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="app/">Sign in</a></div>
 <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
 <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
@@ -304,6 +354,58 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 .then(function(x){return x.json()}).then(function(d){if(!d.success)throw 0;res.className='ok';res.textContent='Thank you, '+g('n').value.trim()+'. We have received your details and will be in touch with you soon.';f.reset();})
 .catch(function(){res.className='';res.textContent='Sorry, something went wrong. Please try again in a little while.'})
 .then(function(){btn.disabled=false;btn.textContent='Get Early Access'});};
+</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.card,.steps>div,.plan,.fd,details').forEach(function(el){el.classList.add('rv');io.observe(el)})})();</script>
+<script>
+window.HELP={mode:'site',kb:[
+['What is SamSaarthi',['what is','samsaarthi','about','product','kya hai'],'SamSaarthi helps small businesses manage customer enquiries, track quotations and stay on top of every follow-up.'],
+['Who is it for',['who','industry','interior','wedding','coaching','real estate','renovation','use it'],'It is built for enquiry-driven small businesses such as interior designers, renovation firms, wedding planners, real estate consultants, coaching institutes and service providers.'],
+['Pricing',['price','pricing','cost','plan','payment','charge','free','how much'],'Proposed prices are ₹499 and ₹999 a month, with a free early-access trial. They may change after pilot testing, and no payment is collected on this website.'],
+['WhatsApp',['whatsapp','automatic','auto message'],'SamSaarthi helps you prepare messages, and you review and send them yourself. It does not send WhatsApp messages automatically.'],
+['Join or sign in',['join','early access','sign up','signup','register','account','sign in','login','start'],'Tap “Get Early Access” to register your interest, or “Sign in” to open the platform and create an account.'],
+['Mobile',['mobile','phone','android','iphone','app'],'SamSaarthi works in your phone’s browser. There is no store app yet.'],
+['Data privacy',['privacy','data','secure','safe'],'Each business sees only its own data. Details are in the Privacy Policy linked in the footer.'],
+['Contact',['contact','email','call','human','person','support'],'You can write to samsaarthiorg@gmail.com, or tap “Talk to the team” here and I will pass your message on.']
+],sug:['What is SamSaarthi?','How much does it cost?','Does it send WhatsApp messages?'],em:'',
+needEmail:function(){return true},email:function(){return this.em},setEmail:function(v){this.em=v},
+raise:async function(d){var m=await mailAdmin('New website enquiry via Shraddha',{name:'Website visitor',email:this.em,page:'website',issue:d.description,chat:d.transcript.map(function(x){return (x.r==='u'?'Visitor: ':'Shraddha: ')+x.t}).join('\n')});
+return m&&m.success?Math.random().toString(36).slice(2,8).toUpperCase():null}};
+</script>
+<script>
+(function(){
+var H=window.HELP,msgs=[],users=[],tries=0,phase='chat',force=false,raised=false,last=null,opened=false,E=function(i){return document.getElementById(i)};
+window.mailAdmin=function(subject,f){return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'852a8ff3-15fd-411a-ad9d-f56f103fc6ea',subject:subject,from_name:'SamSaarthi support'},f))}).then(function(r){return r.json()}).catch(function(){return {}})};
+var root=document.createElement('div');root.id='helpW';root.className=H.mode;
+root.innerHTML='<button class="hb" id="hbtn" type="button" aria-expanded="false">💬 Need help?</button><div class="hp" id="hpanel" hidden role="dialog" aria-label="Help from Shraddha"><div class="hh"><div class="hav">S</div><div><b>Shraddha</b><span>SamSaarthi virtual assistant</span></div><button class="hx" id="hclose" type="button" aria-label="Close">✕</button></div><div class="hm" id="hmsgs" aria-live="polite"></div><div class="hc" id="hchips"></div><div class="hf"><input id="hin" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button id="hsend" type="button" aria-label="Send">➤</button></div><div class="hn">Automated assistant. If I cannot solve it, I will pass it to the team.</div></div>';
+document.body.appendChild(root);
+function add(r,t){msgs.push({r:r,t:t});var d=document.createElement('div');d.className='hb2 '+r;d.textContent=t;E('hmsgs').appendChild(d);E('hmsgs').scrollTop=1e9}
+function chips(a){var c=E('hchips');c.innerHTML='';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=x[1];c.appendChild(b)})}
+function find(q){q=q.toLowerCase();var best=null,bs=0;H.kb.forEach(function(e){var s=0;e[1].forEach(function(k){if(q.indexOf(k)>-1)s+=k.length>6?2:1});if(s>bs){bs=s;best=e}});return bs>0?best:null}
+function menu(){chips(H.sug.map(function(s){return [s,function(){add('u',s);handle(s)}]}).concat([['Talk to the team',talk]]))}
+function show(e){last=e;add('b',e[2]);chips([['Yes, thanks',yes],['No, still stuck',no]])}
+function yes(){add('u','Yes, thanks');add('b','Glad I could help. Ask me anything else.');tries=0;phase='chat';force=false;menu()}
+function no(){add('u','No, still stuck');tries++;if(tries>=2){ticket();return}phase='ask';add('b','Sorry about that. Please describe what happened: what you tapped and what you saw.');chips([['Talk to the team',talk]])}
+function talk(){add('u','Talk to the team');if(!users.length){force=true;phase='ask';add('b','Please describe your issue in one message, and I will raise a ticket for the team.');chips([]);return}ticket()}
+function handle(v){users.push(v);
+if(phase==='email'){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){add('b','That does not look like an email address. Please type it again.');users.pop();return}H.setEmail(v);ticket();return}
+if(force){ticket();return}
+var e=find(phase==='ask'?users.slice(-2).join(' '):v);
+if(e&&e!==last){show(e);return}
+if(phase==='ask'){ticket();return}
+phase='ask';tries=1;add('b','I am not sure about that one yet. Could you tell me a little more?');chips([['Talk to the team',talk]])}
+async function ticket(){if(raised)return;
+if(H.needEmail()&&!H.email()){phase='email';add('b','I will pass this to the team. Please type your email address so they can reply.');chips([]);return}
+raised=true;chips([]);add('b','Raising a ticket for you…');
+var id=null;try{id=await H.raise({subject:(users[0]||'Help request').slice(0,80),description:users.join('\n'),transcript:msgs.slice(-30)})}catch(e){}
+if(!id){raised=false;add('b','Sorry, I could not raise the ticket just now. Please email samsaarthiorg@gmail.com and the team will help.');return}
+add('b','Ticket #'+id+' is raised and the team has been notified. They will reply to '+H.email()+'.');
+raised=false;users=[];tries=0;phase='chat';force=false;last=null;chips([['Ask something else',menu]])}
+function send(){var v=E('hin').value.trim();if(!v)return;E('hin').value='';add('u',v);handle(v)}
+E('hsend').onclick=send;E('hin').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+function toggle(o){E('hpanel').hidden=!o;E('hbtn').setAttribute('aria-expanded',o);if(o){if(!opened){opened=true;add('b','Hi, I am Shraddha, SamSaarthi’s virtual assistant. How can I help you today?');menu()}E('hin').focus()}}
+E('hbtn').onclick=function(){toggle(E('hpanel').hidden)};E('hclose').onclick=function(){toggle(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!E('hpanel').hidden)toggle(false)});
+})();
 </script>
 </body>
 </html>
