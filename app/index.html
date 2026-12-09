@@ -4,184 +4,342 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>SamSaarthi – Sign in</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M64 20l16 9-16 9z' fill='%23B69A6A'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#070B10">
+<title>SamSaarthi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23142B49'/%3E%3Cpath d='M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6' fill='none' stroke='%23F5F3EF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M67 19l12.5 7.5L67 34z' fill='%23B69A6A'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--navy:#142B49;--gold:#B69A6A;--bg:#F5F3EF;--surface:#fff;--ink:#142B49;--muted:#4d5e73;--line:#dcd7cc;--err:#b3382c;--cut:var(--bg);padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--err:#ff9d92}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1d33;--surface:#142B49;--ink:#F5F3EF;--muted:#b4bfcd;--line:#2c4466;--err:#ff9d92}
+:root{--bg:#070B10;--s1:#0E141C;--s2:#141C27;--line:#1F2B3A;--ink:#EAF0F7;--mut:#8C9DB2;--ac:#B8FF3C;--acd:#0A1200;--gold:#C9AE7C;--bad:#FF5C6C;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
-h1,h2,h3,.wm{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-.logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink)}.logo svg{width:38px;height:38px}.wm{font-weight:800;font-size:20px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-.auth{max-width:420px;margin:56px auto;padding:0 20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 20px 50px -28px rgba(20,43,73,.35)}
-.auth h1{font-size:26px;margin:22px 0 6px}.sub{color:var(--muted);font-size:15px;margin-bottom:20px}
-label{display:block;font:600 13px Inter;margin:14px 0 5px}
-input{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.btn{display:inline-block;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:12px 22px;border-radius:6px;font:600 15px Inter;cursor:pointer;width:100%;margin-top:20px}
-.btn:hover{opacity:.92}.btn:disabled{opacity:.6;cursor:wait}
-.btn.sm{width:auto;margin:0;padding:8px 14px;font-size:14px}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){background:var(--gold);border-color:var(--gold);color:#142B49}}
-.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:500 14px Inter;padding:0}
-.msg{margin-top:14px;font-size:14px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--ink);background:rgba(182,154,106,.15);border-left:3px solid var(--gold);padding:10px 12px;border-radius:4px}
-.sw{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
-header{border-bottom:1px solid var(--line);background:var(--bg)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
-main{padding:36px 0 64px}main h2{font-size:28px}.muted{color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}.kpi b{display:block;font:800 30px Manrope}.kpi span{color:var(--muted);font-size:14px}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-top:16px}.box h3{font-size:18px;margin-bottom:6px}.box p{color:var(--muted);font-size:15px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
-[hidden]{display:none!important}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font:600 15px Inter;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
-.bar input,.bar select{width:auto;flex:1;min-width:150px}
-.er{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.er b{display:block;font-weight:600}.er small{color:var(--muted);font-size:13.5px}.er select{width:auto;min-width:150px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}
-select{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-textarea{width:100%;font:400 15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
-@media(max-width:620px){.fg{grid-template-columns:1fr}.er{flex-direction:column;align-items:flex-start}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.wm,.v{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(24px,3.4vw,32px);font-weight:800}h3{font-size:19px}h4{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:22px 0 4px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}.mut,.s{color:var(--mut)}.s{font-size:13.5px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+.logo{display:flex;align-items:center;gap:10px;color:#F5F3EF;--cut:var(--bg)}.logo svg{width:36px;height:36px}.wm{font-weight:500;font-size:20px;letter-spacing:.005em}.wm b{font-weight:800}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px;color:var(--mut)}
+input,select,textarea{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font:inherit;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0}
+select{appearance:auto}textarea{resize:vertical}
+.btn{background:var(--ac);color:var(--acd);border:0;border-radius:10px;padding:11px 18px;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px -6px rgba(184,255,60,.55)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.g{background:var(--s2);color:var(--ink);border:1px solid var(--line)}.btn.g:hover{box-shadow:none;border-color:var(--ac)}.btn.wide{width:100%;margin-top:20px}
+.lk{background:none;border:0;color:var(--mut);padding:4px 6px;border-radius:6px;font-size:13.5px;text-decoration:none}.lk:hover{color:var(--ac)}
+.msg{min-height:20px;margin-top:12px;font-size:14px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ac)}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 320px at 50% -8%,rgba(184,255,60,.13),transparent)}
+.acard{width:100%;max-width:420px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px}.acard h1{margin:22px 0 4px;font-size:26px}
+.sw{display:flex;justify-content:space-between;margin-top:14px}
+#appView{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.nb{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:none;color:var(--mut);font-weight:500;text-align:left;width:100%;transition:background .15s,color .15s}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nb:hover{background:var(--s2);color:var(--ink)}.nb[aria-current=page]{background:rgba(184,255,60,.1);color:var(--ac)}
+.main{padding:28px clamp(16px,4vw,40px) 96px;max-width:1120px;width:100%}.mtop,.bottom{display:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:22px}.head p{margin:4px 0 0}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:14px;margin-bottom:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.kpi .l{color:var(--mut);font-size:13px}.kpi .v{font-size:28px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.hero{border-color:#2A3A18;background:linear-gradient(135deg,#0F1A0B,#0E141C 60%)}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.lvl .n{font:800 34px Manrope;color:var(--ac)}
+.bar{height:9px;background:var(--s2);border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.streak{font:700 15px Manrope;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--s1)}
+.bds{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.bd{text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:14px;font-size:12px;color:var(--mut);opacity:.45;filter:grayscale(1);transition:transform .15s}
+.bd b{display:block;font-size:24px}.bd.on{opacity:1;filter:none;color:var(--ink);border-color:rgba(184,255,60,.35)}.bd.on:hover{transform:translateY(-2px)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}.it:first-child{padding-top:2px}
+.it .t{font-weight:600}.rr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.rr select{width:auto;min-width:140px;padding:8px 10px}
+.it a{text-decoration:none;border-bottom:1px dashed var(--mut)}.it a:hover{color:var(--ac);border-color:var(--ac)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font:600 12px Inter;border:1px solid var(--line);color:var(--mut)}.pill.ok{color:var(--ac);border-color:rgba(184,255,60,.4)}.pill.bad{color:var(--bad);border-color:rgba(255,92,108,.45)}
+.bar2{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.bar2 input{flex:2;min-width:200px}.bar2 select{flex:1;min-width:150px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.sum .pill{padding:6px 14px;font-size:13.5px}.sum b{color:var(--ink)}
+.empty{text-align:center;padding:28px 10px;color:var(--mut)}
+.fr{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:9px 0;font-size:14px}.fr .bar{margin:0}.fr b{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:10px 6px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto;backdrop-filter:blur(3px)}
+.mbox{background:var(--s1);border:1px solid var(--line);border-radius:20px;width:100%;max-width:580px;max-height:90vh;overflow:auto;padding:24px;animation:pop .2s}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+#toasts{position:fixed;right:16px;bottom:24px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--ac);color:var(--acd);font-weight:700;padding:11px 16px;border-radius:12px;animation:up .3s;box-shadow:0 10px 30px -10px rgba(184,255,60,.6)}
+.cf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:70;animation:boom .9s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}@keyframes up{from{transform:translateY(14px);opacity:0}}@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media(max-width:860px){#appView{grid-template-columns:1fr}.side{display:none}.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}.main{padding-top:20px}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(14,20,28,.96);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:20;backdrop-filter:blur(8px)}
+.bottom .nb{flex-direction:column;gap:3px;font-size:11px;padding:6px 2px;text-align:center;flex:1;width:auto}#toasts{bottom:84px}
+.it{flex-direction:column;align-items:flex-start}.rr{justify-content:flex-start}.fg{grid-template-columns:1fr}.fr{grid-template-columns:90px 1fr 34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><path d="M68 31C58 19 33 24 33 40c0 15 34 9 34 24 0 15-26 19-36 6" fill="none" stroke="var(--cut)" stroke-width="7" stroke-linecap="round"/><path d="M64 20l16 9-16 9z" fill="#B69A6A"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/><circle cx="50" cy="50" r="48.7" fill="none" stroke="#B69A6A" stroke-width=".8"/><path d="M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6" fill="none" stroke="var(--cut)" stroke-width="5.6" stroke-linecap="round"/><path d="M67 19l12.5 7.5L67 34z" fill="#B69A6A"/></symbol></defs></svg>
 
-<div id="authView" class="auth" hidden>
-<a class="logo" href="../"><svg><use href="#emb"/></svg><span class="wm">SamSaarthi</span></a>
-<div class="card" style="margin-top:22px">
-<h1 id="aTitle">Sign in</h1><p class="sub" id="aSub">Welcome back. Sign in to manage your enquiries.</p>
-<div id="bizWrap" hidden><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
-<label for="em">Email</label><input id="em" type="email" autocomplete="email">
-<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters">
-<button class="btn" id="go" type="button">Sign in</button>
+<div id="authView" class="auth" hidden><div class="acard">
+<a class="logo" href="../" style="text-decoration:none"><svg><use href="#emb"/></svg><span class="wm">Sam<b>Saarthi</b></span></a>
+<h1 id="aTitle"></h1><p class="mut" id="aSub" style="margin:0"></p>
+<div id="bizW"><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
+<div id="emW"><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+<div id="pwW"><label for="pw">Password</label><input id="pw" type="password" placeholder="At least 8 characters"></div>
+<button class="btn wide" id="go" type="button"></button>
 <div class="msg" id="amsg" role="status"></div>
-<div class="sw"><span id="swText">New to SamSaarthi?</span> <button class="link" id="sw" type="button">Create an account</button></div>
+<div class="sw"><button class="lk" id="fgt" type="button">Forgot password?</button><button class="lk" id="sw" type="button"></button></div>
+<div style="margin-top:10px"><a class="lk" href="../">← Back to website</a></div>
 </div></div>
 
 <div id="appView" hidden>
-<header><div class="wrap"><a class="logo" href="../"><svg><use href="#emb"/></svg><span class="wm">SamSaarthi</span></a>
-<div style="display:flex;gap:12px;align-items:center"><span class="muted" id="who" style="font-size:14px"></span><button class="btn sm ghost" id="out" type="button">Sign out</button></div></div></header>
-<main class="wrap">
-<div class="tabs" role="tablist"><button id="tDash" role="tab" aria-selected="true" type="button">Dashboard</button><button id="tEnq" role="tab" aria-selected="false" type="button">Enquiries</button></div>
-<div id="vDash"><h2 id="wsName">Your workspace</h2><p class="muted">Early version: your workspace is ready. Enquiries, quotations and follow-ups are coming next.</p>
-<div class="kpis"><div class="kpi"><b id="k1">0</b><span>Customers</span></div><div class="kpi"><b id="k2">0</b><span>Enquiries</span></div><div class="kpi"><b id="k3">0</b><span>Quotations</span></div><div class="kpi"><b id="k4">0</b><span>Follow-ups</span></div></div>
-<div class="box"><h3>Support access</h3><p id="supText">Our team cannot see your customer data unless you allow it. You can switch it on for a few days if you need help, and switch it off any time.</p>
-<div class="row"><button class="btn sm" id="supOn" type="button">Allow for 3 days</button><button class="btn sm ghost" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg" role="status"></div></div>
+<aside class="side"><div class="logo" style="padding:6px 10px 18px"><svg><use href="#emb"/></svg><span class="wm">Sam<b>Saarthi</b></span></div>
+<nav id="sideNav"></nav><div style="flex:1"></div><div class="s" id="who" style="padding:0 12px 8px;word-break:break-all"></div>
+<button class="nb out" type="button"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg><span>Sign out</span></button></aside>
+<div><div class="mtop"><div class="logo"><svg><use href="#emb"/></svg><span class="wm">Sam<b>Saarthi</b></span></div><button class="lk out" type="button">Sign out</button></div>
+<main class="main" id="view"></main></div>
+<nav class="bottom" id="botNav"></nav>
 </div>
-<div id="vEnq" hidden>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Enquiries</h2><button class="btn sm" id="eNew" type="button">+ New enquiry</button></div>
-<div class="box" id="eForm" hidden><h3>New enquiry</h3>
-<div class="fg">
-<div><label for="cn">Customer name *</label><input id="cn"></div>
-<div><label for="cp">Mobile</label><input id="cp" type="tel" placeholder="98765 43210"></div>
-<div><label for="ce">Email</label><input id="ce" type="email"></div>
-<div><label for="cc">City</label><input id="cc"></div>
-<div><label for="cs">Source</label><select id="cs"><option value="">Select source</option><option>Website</option><option>Referral</option><option>WhatsApp</option><option>Phone call</option><option>Instagram</option><option>Other</option></select></div>
-<div><label for="eb">Budget (₹)</label><input id="eb" inputmode="numeric"></div>
-<div class="full"><label for="et">Enquiry title *</label><input id="et" placeholder="e.g. 3BHK interior, Andheri"></div>
-<div class="full"><label for="er">Requirement notes</label><textarea id="er"></textarea></div>
-</div>
-<div class="row"><button class="btn sm" id="eSave" type="button">Save enquiry</button><button class="btn sm ghost" id="eCancel" type="button">Cancel</button></div>
-<div class="msg" id="fmsg" role="status"></div></div>
-<div class="bar"><input id="eSearch" placeholder="Search by title, name or mobile" aria-label="Search"><select id="eFilter" aria-label="Filter by status"><option value="">All statuses</option></select></div>
-<div id="eList"></div>
-</div>
-</main></div>
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div id="toasts" aria-live="polite"></div>
 
 <script>
 var SB=supabase.createClient('https://fmbvegyaiigzkswcxexr.supabase.co','sb_publishable_FBNA_PBw5jcaI8698wWx4w_r5jzr2DD');
-var $=function(i){return document.getElementById(i)},mode='in',wsId=null;
+var $=function(i){return document.getElementById(i)};
+var ST={new:'New',contacted:'Contacted',site_visit:'Site visit',quotation_sent:'Quotation sent',negotiation:'Negotiation',won:'Won',lost:'Lost'};
+var QS={draft:'Draft',sent:'Sent',negotiation:'Negotiation',accepted:'Accepted',lost:'Lost'};
+var SRC=['Website','Referral','WhatsApp','Phone call','Instagram','Other'];
+var P={home:'M3 11l9-8 9 8M5 10v10h14V10',inbox:'M4 5h16v11H8l-4 4z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',bell:'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M17 5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.4 4 6'};
+var NAV=[['Home','home','Home'],['Enq','inbox','Enquiries'],['Quo','doc','Quotes'],['Fol','bell','Follow-ups'],['Ins','bars','Insights']];
+var S={uid:null,ws:null,wsName:'',admin:false,tab:'Home',c:[],e:[],q:[],f:[],cm:{},em:{},qm:{},fm:{},eq:'',es:'',qq:'',qf:''};
+var recov=false;
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+function inrs(n){n=Number(n)||0;if(n>=1e7)return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L';return '₹'+Math.round(n).toLocaleString('en-IN')}
+function dt(d){return d?new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}
+function fdt(x){return new Date(x).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function today(){return new Date().toLocaleDateString('en-CA')}
+function lcl(x){var d=new Date(x),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function opts(o,sel){return Object.keys(o).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+o[k]+'</option>'}).join('')}
+function cn(id){return (S.cm[id]||{}).name||'Customer'}
 function setMsg(el,t,c){el.textContent=t||'';el.className='msg'+(c?' '+c:'')}
-function setMode(m){mode=m;var up=m==='up';
-$('aTitle').textContent=up?'Create your account':'Sign in';
-$('aSub').textContent=up?'Start organising your enquiries and follow-ups.':'Welcome back. Sign in to manage your enquiries.';
-$('go').textContent=up?'Create account':'Sign in';$('bizWrap').hidden=!up;
-$('pw').autocomplete=up?'new-password':'current-password';
-$('swText').textContent=up?'Already have an account?':'New to SamSaarthi?';
-$('sw').textContent=up?'Sign in':'Create an account';setMsg($('amsg'),'')}
-$('sw').onclick=function(){setMode(mode==='in'?'up':'in')};
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;$('toasts').appendChild(d);setTimeout(function(){d.remove()},2800)}
+function boom(x,y){for(let i=0;i<22;i++){const d=document.createElement('i');d.className='cf';const a=Math.random()*6.28,r=40+Math.random()*90;d.style.cssText='left:'+x+'px;top:'+y+'px;background:'+['#B8FF3C','#C9AE7C','#3CF0A8','#fff'][i%4]+';--x:'+Math.cos(a)*r+'px;--y:'+Math.sin(a)*r+'px;--r:'+Math.random()*360+'deg';document.body.appendChild(d);setTimeout(function(){d.remove()},950)}}
+function cu(el){var n=+el.getAttribute('data-n'),f=el.getAttribute('data-f'),t0=null,fm=function(v){return f==='c'?inrs(v):f==='p'?Math.round(v)+'%':Math.round(v).toLocaleString('en-IN')};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fm(n);return}
+(function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/700);el.textContent=fm(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now())}
+function kpi(l,n,f){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v" data-n="'+n+'" data-f="'+f+'">0</div></div>'}
+
+/* ---------- modal + generic form ---------- */
+function openModal(h){$('mbox').innerHTML=h;$('modal').hidden=false}
+function closeModal(){$('modal').hidden=true;$('mbox').innerHTML=''}
+$('modal').addEventListener('mousedown',function(e){if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+function fld(f,v){var val=v[f.id]==null?'':v[f.id],i='f_'+f.id,inp;
+if(f.o)inp='<select id="'+i+'">'+f.o.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>';
+else if(f.ta)inp='<textarea id="'+i+'" rows="3">'+esc(val)+'</textarea>';
+else inp='<input id="'+i+'" type="'+(f.ty||'text')+'" value="'+esc(val)+'" placeholder="'+esc(f.ph||'')+'"'+(f.im?' inputmode="'+f.im+'"':'')+'>';
+return '<div class="'+(f.w?'full':'')+'"><label for="'+i+'">'+f.l+'</label>'+inp+'</div>'}
+function formModal(title,fields,vals,save){
+openModal('<h3>'+title+'</h3><div class="fg">'+fields.map(function(f){return fld(f,vals||{})}).join('')+'</div><div class="msg" id="fm" role="status"></div><div class="row"><button class="btn" id="fs" type="button">Save</button><button class="btn g" id="fx" type="button">Cancel</button></div>');
+$('fx').onclick=closeModal;
+$('fs').onclick=async function(){var v={};fields.forEach(function(f){v[f.id]=$('f_'+f.id).value.trim()});
+$('fs').disabled=true;var e=await save(v);$('fs').disabled=false;if(e)setMsg($('fm'),e,'err');else closeModal()};
+$('f_'+fields[0].id).focus()}
+
+/* ---------- auth ---------- */
+var mode='in';
+function showAuth(m){mode=m;$('authView').hidden=false;$('appView').hidden=true;
+var T={in:['Welcome back','Sign in to your SamSaarthi workspace.','Sign in'],up:['Create your account','Start organising enquiries and follow-ups.','Create account'],forgot:['Reset your password','We will email you a reset link.','Send reset link'],reset:['Set a new password','Choose a new password for your account.','Update password']}[m];
+$('aTitle').textContent=T[0];$('aSub').textContent=T[1];$('go').textContent=T[2];
+$('bizW').hidden=m!=='up';$('emW').hidden=m==='reset';$('pwW').hidden=m==='forgot';$('fgt').hidden=m!=='in';
+$('sw').textContent=m==='in'?'New here? Create an account':'Back to sign in';setMsg($('amsg'),'')}
+$('sw').onclick=function(){showAuth(mode==='in'?'up':'in')};$('fgt').onclick=function(){showAuth('forgot')};
 function friendly(e){var m=(e&&e.message)||'';
-if(/Invalid login/i.test(m))return 'Email or password is incorrect.';
-if(/already registered/i.test(m))return 'This email already has an account. Please sign in.';
-if(/Email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox.';
-if(/rate limit|too many/i.test(m))return 'Too many attempts. Please wait a few minutes and try again.';
+if(/Invalid login/i.test(m))return 'Email or password is incorrect.';if(/already registered/i.test(m))return 'This email already has an account. Please sign in.';
+if(/not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox.';if(/rate limit|too many/i.test(m))return 'Too many attempts. Please wait a few minutes.';
 return 'Something went wrong. Please try again.'}
-$('go').onclick=async function(){
-var email=$('em').value.trim(),pw=$('pw').value,biz=$('biz').value.trim(),up=mode==='up';
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return setMsg($('amsg'),'Enter a valid email address.','err');
-if(pw.length<8)return setMsg($('amsg'),'Password must be at least 8 characters.','err');
-if(up&&biz.length<2)return setMsg($('amsg'),'Enter your business name.','err');
-$('go').disabled=true;setMsg($('amsg'),'');
-try{
-if(up){var r=await SB.auth.signUp({email:email,password:pw,options:{data:{business_name:biz},emailRedirectTo:location.origin+location.pathname}});
-if(r.error)throw r.error;
-if(!r.data.session)setMsg($('amsg'),'Account created. Please check your email and confirm your address, then sign in.','ok')}
-else{var s=await SB.auth.signInWithPassword({email:email,password:pw});if(s.error)throw s.error}
-}catch(e){setMsg($('amsg'),friendly(e),'err')}
+$('go').onclick=async function(){var email=$('em').value.trim(),pw=$('pw').value,biz=$('biz').value.trim(),A=$('amsg');
+if(mode!=='reset'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return setMsg(A,'Enter a valid email address.','err');
+if(mode!=='forgot'&&pw.length<8)return setMsg(A,'Password must be at least 8 characters.','err');
+if(mode==='up'&&biz.length<2)return setMsg(A,'Enter your business name.','err');
+$('go').disabled=true;setMsg(A,'');var back=location.origin+location.pathname;
+try{var r;
+if(mode==='up'){r=await SB.auth.signUp({email:email,password:pw,options:{data:{business_name:biz},emailRedirectTo:back}});if(r.error)throw r.error;if(!r.data.session)setMsg(A,'Account created. Check your email, confirm your address, then sign in.','ok')}
+else if(mode==='in'){r=await SB.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error}
+else if(mode==='forgot'){r=await SB.auth.resetPasswordForEmail(email,{redirectTo:back});if(r.error)throw r.error;setMsg(A,'If this email has an account, a reset link is on its way.','ok')}
+else{r=await SB.auth.updateUser({password:pw});if(r.error)throw r.error;location.href=back}
+}catch(e){setMsg(A,friendly(e),'err')}
 $('go').disabled=false};
 ['em','pw','biz'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()})});
-$('out').onclick=function(){SB.auth.signOut()};
-async function cnt(t){var r=await SB.from(t).select('*',{count:'exact',head:true});return r.count||0}
-async function loadApp(user){
-$('who').textContent=user.email;
-var w=await SB.from('workspaces').select('id,name').limit(1).maybeSingle();
-if(w.data){wsId=w.data.id;$('wsName').textContent=w.data.name}
-var c=await Promise.all([cnt('customers'),cnt('enquiries'),cnt('quotations'),cnt('followups')]);
-['k1','k2','k3','k4'].forEach(function(k,i){$(k).textContent=c[i]});refreshSup()}
-async function refreshSup(){
-var g=await SB.from('support_grants').select('expires_at').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(1);
-var on=g.data&&g.data.length;
-$('supText').textContent=on?'Support access is ON until '+new Date(g.data[0].expires_at).toLocaleString()+'. Turn it off any time.':'Our team cannot see your customer data unless you allow it. You can switch it on for a few days if you need help, and switch it off any time.'}
-$('supOn').onclick=async function(){if(!wsId)return;var r=await SB.rpc('grant_support_access',{ws:wsId,days:3});
-setMsg($('smsg'),r.error?'Could not turn on support access.':'Support access turned on for 3 days.',r.error?'err':'ok');refreshSup()};
-$('supOff').onclick=async function(){if(!wsId)return;var r=await SB.rpc('revoke_support_access',{ws:wsId});
-setMsg($('smsg'),r.error?'Could not turn off support access.':'Support access turned off.',r.error?'err':'ok');refreshSup()};
-SB.auth.onAuthStateChange(function(ev,session){
-var u=session&&session.user;$('authView').hidden=!!u;$('appView').hidden=!u;
-document.title=u?'SamSaarthi – Dashboard':'SamSaarthi – Sign in';
-if(u)setTimeout(function(){loadApp(u)},0)});
-SB.auth.getSession().then(function(r){if(!r.data.session){$('authView').hidden=false}});
+document.querySelectorAll('.out').forEach(function(b){b.onclick=function(){SB.auth.signOut()}});
 
-var ST={new:'New',contacted:'Contacted',site_visit:'Site visit',quotation_sent:'Quotation sent',negotiation:'Negotiation',won:'Won',lost:'Lost'},ENQ=[];
-function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-$('eFilter').innerHTML+=Object.keys(ST).map(function(k){return '<option value="'+k+'">'+ST[k]+'</option>'}).join('');
-function tab(n){['Dash','Enq'].forEach(function(x){$('v'+x).hidden=x!==n;$('t'+x).setAttribute('aria-selected',x===n)});if(n==='Enq')loadEnq();else refreshCounts()}
-$('tDash').onclick=function(){tab('Dash')};$('tEnq').onclick=function(){tab('Enq')};
-async function refreshCounts(){var c=await Promise.all([cnt('customers'),cnt('enquiries'),cnt('quotations'),cnt('followups')]);['k1','k2','k3','k4'].forEach(function(k,i){$(k).textContent=c[i]})}
-async function loadEnq(){var r=await SB.from('enquiries').select('id,title,status,budget,created_at,customers(name,phone,city)').order('created_at',{ascending:false});
-if(r.error){$('eList').textContent='Could not load enquiries. Please refresh.';return}ENQ=r.data;renderEnq()}
-function renderEnq(){var q=$('eSearch').value.trim().toLowerCase(),f=$('eFilter').value;
-var a=ENQ.filter(function(e){var c=e.customers||{};return(!f||e.status===f)&&(!q||(e.title+' '+(c.name||'')+' '+(c.phone||'')).toLowerCase().indexOf(q)>-1)});
-if(!a.length){$('eList').innerHTML='<p class="muted">'+(ENQ.length?'No enquiries match.':'No enquiries yet. Add your first one.')+'</p>';return}
-$('eList').innerHTML=a.map(function(e){var c=e.customers||{};return '<div class="er"><div><b>'+esc(e.title)+'</b><small>'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+(c.city?' · '+esc(c.city):'')+(e.budget?' · ₹'+Number(e.budget).toLocaleString('en-IN'):'')+'</small></div><select data-id="'+e.id+'" aria-label="Status">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===e.status?' selected':'')+'>'+ST[k]+'</option>'}).join('')+'</select></div>'}).join('')}
-$('eSearch').oninput=renderEnq;$('eFilter').onchange=renderEnq;
-$('eList').onchange=async function(ev){var id=ev.target.getAttribute('data-id');if(!id)return;
-var r=await SB.from('enquiries').update({status:ev.target.value}).eq('id',id);
-if(r.error){alert('Could not update status.');loadEnq()}else{ENQ.forEach(function(e){if(e.id===id)e.status=ev.target.value})}};
-$('eNew').onclick=function(){$('eForm').hidden=false;setMsg($('fmsg'),'');$('cn').focus()};
-$('eCancel').onclick=function(){$('eForm').hidden=true};
-$('eSave').onclick=async function(){
-var n=$('cn').value.trim(),t=$('et').value.trim(),b=$('eb').value.trim().replace(/,/g,''),ph=$('cp').value.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,'');
-if(n.length<2)return setMsg($('fmsg'),'Enter the customer name.','err');
-if(t.length<2)return setMsg($('fmsg'),'Enter an enquiry title.','err');
-if(ph&&!/^[6-9]\d{9}$/.test(ph))return setMsg($('fmsg'),'Enter a valid 10-digit Indian mobile number.','err');
-var em=$('ce').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return setMsg($('fmsg'),'Enter a valid email address.','err');
-if(b&&(isNaN(b)||Number(b)<0))return setMsg($('fmsg'),'Budget must be a number.','err');
-if(!wsId)return setMsg($('fmsg'),'Workspace not ready. Please refresh.','err');
-$('eSave').disabled=true;setMsg($('fmsg'),'');
-var c=await SB.from('customers').insert({workspace_id:wsId,name:n,phone:ph||null,email:em||null,city:$('cc').value.trim()||null,source:$('cs').value||null}).select('id').single();
-if(c.error){$('eSave').disabled=false;return setMsg($('fmsg'),'Could not save. Please try again.','err')}
-var e=await SB.from('enquiries').insert({workspace_id:wsId,customer_id:c.data.id,title:t,requirement:$('er').value.trim()||null,budget:b?Number(b):null,status:'new'});
-$('eSave').disabled=false;
-if(e.error){await SB.from('customers').delete().eq('id',c.data.id);return setMsg($('fmsg'),'Could not save. Please try again.','err')}
-['cn','cp','ce','cc','cs','eb','et','er'].forEach(function(i){$(i).value=''});$('eForm').hidden=true;loadEnq()};
+/* ---------- nav + data ---------- */
+function buildNav(){var it=NAV.concat(S.admin?[['Adm','users','Admin']]:[]);
+var h=it.map(function(n){return '<button class="nb" data-t="'+n[0]+'" type="button"><svg viewBox="0 0 24 24"><path d="'+P[n[1]]+'"/></svg><span>'+n[2]+'</span></button>'}).join('');$('sideNav').innerHTML=h;$('botNav').innerHTML=h}
+function go(t){S.tab=t;document.querySelectorAll('.nb[data-t]').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-t')===t?'page':'false')});render();window.scrollTo(0,0)}
+async function loadAll(){
+var r=await Promise.all([
+SB.from('customers').select('id,name,phone,email,city,source,created_at').order('created_at',{ascending:false}),
+SB.from('enquiries').select('id,title,requirement,status,budget,customer_id,created_at').order('created_at',{ascending:false}),
+SB.from('quotations').select('id,amount,status,sent_on,valid_until,notes,enquiry_id,customer_id,created_at').order('created_at',{ascending:false}),
+SB.from('followups').select('id,due_at,note,done,done_at,customer_id,quotation_id,created_at').order('due_at',{ascending:true})]);
+if(r.some(function(x){return x.error})){toast('Could not load data. Please refresh.');return}
+S.c=r[0].data;S.e=r[1].data;S.q=r[2].data;S.f=r[3].data;
+['c','e','q','f'].forEach(function(k){var m={};S[k].forEach(function(o){m[o.id]=o});S[k+'m']=m});render()}
+async function boot(u){S.uid=u.id;$('who').textContent=u.email;
+var w=await SB.from('workspaces').select('id,name').limit(1).maybeSingle();if(w.data){S.ws=w.data.id;S.wsName=w.data.name}
+var a=await SB.rpc('is_admin');S.admin=a.data===true;buildNav();go(S.tab);await loadAll()}
+SB.auth.onAuthStateChange(function(ev,session){
+if(ev==='PASSWORD_RECOVERY'){recov=true;showAuth('reset');return}
+var u=session&&session.user;if(recov)return;
+if(!u){S.uid=null;showAuth('in');return}
+$('authView').hidden=true;$('appView').hidden=false;if(S.uid!==u.id)setTimeout(function(){boot(u)},0)});
+SB.auth.getSession().then(function(r){if(!r.data.session&&!recov)showAuth('in')});
+
+/* ---------- helpers: status, buckets, game ---------- */
+function bucket(f){if(f.done)return 'done';var n=new Date(),d=new Date(f.due_at);if(d<n)return 'over';var e=new Date(n);e.setHours(23,59,59,999);return d<=e?'today':'up'}
+function game(){var df=S.f.filter(function(f){return f.done}),sent=S.q.filter(function(q){return q.status!=='draft'}).length,won=S.e.filter(function(e){return e.status==='won'}).length;
+var pts=S.e.length*2+sent*5+df.length*10+won*50,lvl=Math.floor(Math.sqrt(pts/20))+1,lo=(lvl-1)*(lvl-1)*20,hi=lvl*lvl*20;
+var days={};df.forEach(function(f){if(f.done_at)days[new Date(f.done_at).toLocaleDateString('en-CA')]=1});
+var d=new Date(),streak=0;if(!days[d.toLocaleDateString('en-CA')])d.setDate(d.getDate()-1);
+while(days[d.toLocaleDateString('en-CA')]){streak++;d.setDate(d.getDate()-1)}
+var over=S.f.filter(function(f){return bucket(f)==='over'}).length;
+var T=['Starter','Go-getter','Follow-up Pro','Deal Maker','Pipeline Pro','Closer','Legend'];
+return {pts:pts,lvl:lvl,title:T[Math.min(lvl-1,6)],pct:Math.round((pts-lo)/(hi-lo)*100),need:hi-pts,streak:streak,done:df.length,won:won,over:over,
+badges:[['🌱','First enquiry',S.e.length>=1],['📝','First quotation',S.q.length>=1],['🔔','5 follow-ups done',df.length>=5],['✅','Zero overdue',S.f.length>0&&over===0],['🏆','First win',won>=1],['🚀','10 enquiries',S.e.length>=10],['🔥','3-day streak',streak>=3]]}}
+function fRow(f,mini){var q=S.qm[f.quotation_id],id=' data-id="'+f.id+'" data-k="f"',b=bucket(f);
+return '<div class="it"><div><div class="t"><a href="#" data-c="'+f.customer_id+'">'+esc(cn(f.customer_id))+'</a>'+(f.note?' – '+esc(f.note):'')+'</div><div class="s">'+fdt(f.due_at)+(q?' · Quotation '+inr(q.amount):'')+(b==='over'?' · <span class="pill bad">Overdue</span>':'')+'</div></div><div class="rr">'+
+(f.done?'':'<button class="lk" data-a="msg"'+id+' type="button">Draft message</button>')+'<button class="btn g" style="padding:7px 12px" data-a="done"'+id+' type="button">'+(f.done?'Undo':'✓ Done')+'</button>'+
+(mini?'':'<button class="lk" data-a="edit"'+id+' type="button">Edit</button><button class="lk" data-a="del"'+id+' type="button">Delete</button>')+'</div></div>'}
+
+/* ---------- views ---------- */
+function render(){var V={Home:rHome,Enq:rEnq,Quo:rQuo,Fol:rFol,Ins:rIns,Adm:rAdm};(V[S.tab]||rHome)();document.querySelectorAll('[data-n]').forEach(cu)}
+function rHome(){var g=game(),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening',
+open=S.q.filter(function(q){return ['draft','sent','negotiation'].indexOf(q.status)>-1}),
+due=S.f.filter(function(f){var b=bucket(f);return b==='over'||b==='today'}),dn=S.e.filter(function(e){return e.status==='won'}).length,ls=S.e.filter(function(e){return e.status==='lost'}).length;
+$('view').innerHTML='<div class="head"><div><h1>Namaste, '+esc(S.wsName)+'</h1><p class="mut">'+hi+'. '+(due.length?'You have '+due.length+' follow-up'+(due.length>1?'s':'')+' to do.':'Everything is on track.')+'</p></div><button class="btn" data-a="new" data-k="e" type="button">+ New enquiry</button></div>'+
+'<div class="card hero" style="margin-bottom:14px"><div class="lvl"><div><div class="s">Your level</div><div class="n">Lv '+g.lvl+' · '+g.title+'</div></div><div class="streak">🔥 '+g.streak+'-day streak</div></div><div class="bar"><i style="width:0" data-w="'+g.pct+'"></i></div><div class="s" style="margin-top:8px">'+g.pts+' XP · '+g.need+' XP to level '+(g.lvl+1)+'. Earn XP by adding enquiries, sending quotations, finishing follow-ups and winning deals.</div></div>'+
+'<div class="grid g4">'+kpi('Open pipeline',open.reduce(function(a,q){return a+Number(q.amount)},0),'c')+kpi('Quotes pending',open.length,'n')+kpi('Follow-ups due',due.length,'n')+kpi('Win rate',dn+ls?dn/(dn+ls)*100:0,'p')+'</div>'+
+'<div class="grid g2"><div class="card"><h3 style="margin-bottom:10px">Today’s follow-ups</h3>'+(due.length?due.map(function(f){return fRow(f,true)}).join(''):'<div class="empty">All caught up 🎉<br>Nothing is due today.</div>')+'</div>'+
+'<div class="card"><h3 style="margin-bottom:12px">Badges</h3><div class="bds">'+g.badges.map(function(b){return '<div class="bd'+(b[2]?' on':'')+'"><b>'+b[0]+'</b>'+b[1]+'</div>'}).join('')+'</div></div></div>'+
+'<div class="card"><h3>Account and support access</h3><p class="mut" id="supText" style="margin:6px 0 0">Our team cannot see your customer data unless you allow it.</p><div class="row"><button class="btn g" id="supOn" type="button">Allow for 3 days</button><button class="btn g" id="supOff" type="button">Turn off</button></div><div class="msg" id="smsg"></div><div id="audit" class="s"></div></div>';
+setTimeout(function(){document.querySelectorAll('[data-w]').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})},60);
+$('supOn').onclick=async function(){var r=await SB.rpc('grant_support_access',{ws:S.ws,days:3});setMsg($('smsg'),r.error?'Could not turn on support access.':'Support access is on for 3 days.',r.error?'err':'ok');supInfo()};
+$('supOff').onclick=async function(){var r=await SB.rpc('revoke_support_access',{ws:S.ws});setMsg($('smsg'),r.error?'Could not turn off support access.':'Support access is off.',r.error?'err':'ok');supInfo()};supInfo()}
+async function supInfo(){var g=await SB.from('support_grants').select('expires_at').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(1);
+if($('supText'))$('supText').textContent=g.data&&g.data.length?'Support access is ON until '+new Date(g.data[0].expires_at).toLocaleString('en-IN')+'. You can turn it off any time.':'Our team cannot see your customer data unless you allow it. Turn it on for a few days only if you need help.';
+var a=await SB.from('audit_log').select('action,reason,created_at').eq('workspace_id',S.ws).order('created_at',{ascending:false}).limit(5);
+if($('audit'))$('audit').innerHTML=a.data&&a.data.length?'<h4>Access log</h4>'+a.data.map(function(x){return '<div>'+fdt(x.created_at)+' · SamSaarthi support opened emergency access: '+esc(x.reason)+'</div>'}).join(''):''}
+
+function rEnq(){$('view').innerHTML='<div class="head"><div><h1>Enquiries</h1><p class="mut">Every customer enquiry in one place.</p></div><button class="btn" data-a="new" data-k="e" type="button">+ New enquiry</button></div><div class="bar2"><input id="eq" placeholder="Search by title, name or mobile" aria-label="Search" value="'+esc(S.eq)+'"><select id="es" aria-label="Status"><option value="">All statuses</option>'+opts(ST,S.es)+'</select></div><div class="card" id="eList"></div>';
+$('eq').oninput=function(){S.eq=this.value;lEnq()};$('es').onchange=function(){S.es=this.value;lEnq()};lEnq()}
+function lEnq(){var q=S.eq.trim().toLowerCase(),a=S.e.filter(function(e){var c=S.cm[e.customer_id]||{};return(!S.es||e.status===S.es)&&(!q||(e.title+' '+(c.name||'')+' '+(c.phone||'')).toLowerCase().indexOf(q)>-1)});
+$('eList').innerHTML=a.length?a.map(function(e){var c=S.cm[e.customer_id]||{},id=' data-id="'+e.id+'" data-k="e"';
+return '<div class="it"><div><div class="t">'+esc(e.title)+'</div><div class="s"><a href="#" data-c="'+c.id+'">'+esc(c.name)+'</a>'+(c.phone?' · '+esc(c.phone):'')+(c.city?' · '+esc(c.city):'')+(e.budget?' · '+inr(e.budget):'')+'</div></div><div class="rr"><select class="st"'+id+' aria-label="Status">'+opts(ST,e.status)+'</select><button class="lk" data-a="edit"'+id+' type="button">Edit</button><button class="lk" data-a="del"'+id+' type="button">Delete</button></div></div>'}).join(''):'<div class="empty">'+(S.e.length?'No enquiries match.':'No enquiries yet. Add your first one and start earning XP.')+'</div>'}
+
+function rQuo(){var open=0,acc=0;S.q.forEach(function(x){if(['draft','sent','negotiation'].indexOf(x.status)>-1)open+=Number(x.amount);if(x.status==='accepted')acc+=Number(x.amount)});
+$('view').innerHTML='<div class="head"><div><h1>Quotations</h1><p class="mut">Track every quotation from draft to decision.</p></div><button class="btn" data-a="new" data-k="q" type="button">+ New quotation</button></div><div class="sum"><span class="pill">Open <b>'+inr(open)+'</b></span><span class="pill ok">Accepted <b>'+inr(acc)+'</b></span></div><div class="bar2"><input id="qq" placeholder="Search by customer or enquiry" aria-label="Search" value="'+esc(S.qq)+'"><select id="qf" aria-label="Status"><option value="">All statuses</option>'+opts(QS,S.qf)+'</select></div><div class="card" id="qList"></div>';
+$('qq').oninput=function(){S.qq=this.value;lQuo()};$('qf').onchange=function(){S.qf=this.value;lQuo()};lQuo()}
+function lQuo(){var q=S.qq.trim().toLowerCase(),td=today(),a=S.q.filter(function(x){var e=S.em[x.enquiry_id]||{};return(!S.qf||x.status===S.qf)&&(!q||(cn(x.customer_id)+' '+(e.title||'')).toLowerCase().indexOf(q)>-1)});
+$('qList').innerHTML=a.length?a.map(function(x){var e=S.em[x.enquiry_id]||{},old=x.valid_until&&x.valid_until<td&&['draft','sent','negotiation'].indexOf(x.status)>-1,id=' data-id="'+x.id+'" data-k="q"';
+return '<div class="it"><div><div class="t"><a href="#" data-c="'+x.customer_id+'">'+esc(cn(x.customer_id))+'</a> · '+inr(x.amount)+'</div><div class="s">'+esc(e.title||'No enquiry linked')+(x.sent_on?' · Sent '+dt(x.sent_on):'')+(x.valid_until?' · Valid until '+dt(x.valid_until):'')+(old?' · <span class="pill bad">Expired</span>':'')+'</div></div><div class="rr"><select class="st"'+id+' aria-label="Status">'+opts(QS,x.status)+'</select><button class="lk" data-a="edit"'+id+' type="button">Edit</button><button class="lk" data-a="del"'+id+' type="button">Delete</button></div></div>'}).join(''):'<div class="empty">'+(S.q.length?'No quotations match.':'No quotations yet. Add one from an enquiry.')+'</div>'}
+
+function rFol(){var g={over:[],today:[],up:[],done:[]};S.f.forEach(function(f){g[bucket(f)].push(f)});g.done=g.done.slice(-10).reverse();
+var sec=function(t,a,c){return a.length?'<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:6px;'+(c?'color:var(--bad)':'')+'">'+t+' ('+a.length+')</h3>'+a.map(function(f){return fRow(f)}).join('')+'</div>':''};
+$('view').innerHTML='<div class="head"><div><h1>Follow-ups</h1><p class="mut">The habit that wins deals. Finish them to earn XP.</p></div><button class="btn" data-a="new" data-k="f" type="button">+ New follow-up</button></div>'+
+(S.f.length?sec('Overdue',g.over,1)+sec('Due today',g.today)+sec('Upcoming',g.up)+sec('Recently completed',g.done):'<div class="card empty">No follow-ups yet. Add one so no customer is forgotten.</div>')}
+
+function rIns(){var n=S.e.length,won=S.e.filter(function(e){return e.status==='won'}).length,lost=S.e.filter(function(e){return e.status==='lost'}).length,
+open=0,acc=0;S.q.forEach(function(x){if(['draft','sent','negotiation'].indexOf(x.status)>-1)open+=Number(x.amount);if(x.status==='accepted')acc+=Number(x.amount)});
+var avg=S.q.length?S.q.reduce(function(a,x){return a+Number(x.amount)},0)/S.q.length:0,fr=S.f.length?S.f.filter(function(f){return f.done}).length/S.f.length*100:0,mx=1,cnt={};
+Object.keys(ST).forEach(function(k){cnt[k]=S.e.filter(function(e){return e.status===k}).length;mx=Math.max(mx,cnt[k])});
+var src={};S.e.forEach(function(e){var s=(S.cm[e.customer_id]||{}).source||'Not set';src[s]=src[s]||{n:0,w:0};src[s].n++;if(e.status==='won')src[s].w++});
+var rows=Object.keys(src).sort(function(a,b){return src[b].w/src[b].n-src[a].w/src[a].n||src[b].n-src[a].n});
+$('view').innerHTML='<div class="head"><div><h1>Insights</h1><p class="mut">How your enquiries turn into customers.</p></div></div>'+
+'<div class="grid g4">'+kpi('Conversion (won ÷ all)',n?won/n*100:0,'p')+kpi('Win rate (won ÷ closed)',won+lost?won/(won+lost)*100:0,'p')+kpi('Open pipeline',open,'c')+kpi('Won value',acc,'c')+'</div>'+
+'<div class="grid g2"><div class="card"><h3 style="margin-bottom:10px">Enquiry funnel</h3>'+(n?Object.keys(ST).map(function(k){return '<div class="fr"><span>'+ST[k]+'</span><div class="bar"><i style="width:'+(cnt[k]/mx*100)+'%"></i></div><b>'+cnt[k]+'</b></div>'}).join(''):'<div class="empty">Add enquiries to see your funnel.</div>')+'</div>'+
+'<div class="card"><h3 style="margin-bottom:10px">Which source works best</h3>'+(rows.length?'<table><tr><th>Source</th><th class="r">Enquiries</th><th class="r">Won</th></tr>'+rows.map(function(s){return '<tr><td>'+esc(s)+'</td><td class="r">'+src[s].n+'</td><td class="r">'+src[s].w+'</td></tr>'}).join('')+'</table>':'<div class="empty">No data yet.</div>')+'</div></div>'+
+'<div class="grid g4">'+kpi('Average quotation',avg,'c')+kpi('Follow-ups completed',fr,'p')+kpi('Overdue follow-ups',S.f.filter(function(f){return bucket(f)==='over'}).length,'n')+kpi('Customers',S.c.length,'n')+'</div>'}
+
+async function rAdm(){$('view').innerHTML='<div class="head"><div><h1>Admin</h1><p class="mut">Account-level view. Customer data opens only with user permission or logged emergency access.</p></div></div><div id="adm" class="card"><div class="empty">Loading…</div></div>';
+var r=await SB.rpc('admin_user_list');if(r.error){$('adm').innerHTML='<div class="empty">Not authorised.</div>';return}
+var u=r.data,wk=Date.now()-7*864e5,nw=u.filter(function(x){return new Date(x.signed_up_at)>wk}).length;
+$('adm').innerHTML='<div class="sum"><span class="pill ok">Users <b>'+u.length+'</b></span><span class="pill">New in 7 days <b>'+nw+'</b></span></div><table><tr><th>Business</th><th>Signed up</th><th class="r">Cust</th><th class="r">Enq</th><th class="r">Quo</th><th class="r">F-ups</th><th></th></tr>'+
+u.map(function(x,i){return '<tr><td><b>'+esc(x.business_name)+'</b><div class="s">'+esc(x.email)+' · last login '+(x.last_sign_in_at?fdt(x.last_sign_in_at):'never')+'</div></td><td>'+dt(String(x.signed_up_at).slice(0,10))+'</td><td class="r">'+x.customers+'</td><td class="r">'+x.enquiries+'</td><td class="r">'+x.quotations+'</td><td class="r">'+x.followups+'</td><td class="r">'+(x.support_access_active?'<button class="lk" data-i="'+i+'" data-adm="view" type="button">View data</button>':'<button class="lk" data-i="'+i+'" data-adm="req" type="button">Request access</button>')+'</td></tr>'}).join('')+'</table>';
+S.users=u}
+async function admView(x){var T=[['customers','name,phone,city'],['enquiries','title,status,budget'],['quotations','amount,status'],['followups','due_at,note,done']];
+var rs=await Promise.all(T.map(function(t){return SB.from(t[0]).select(t[1]).eq('workspace_id',x.workspace_id).limit(50)}));
+if(rs.some(function(r){return r.error})){toast('No access right now.');return}
+openModal('<div class="mh"><h3>'+esc(x.business_name)+' (read-only)</h3><button class="lk" id="mx" type="button">✕</button></div>'+T.map(function(t,i){return '<h4>'+t[0]+' ('+rs[i].data.length+')</h4>'+rs[i].data.map(function(r){return '<div class="s">'+esc(Object.keys(r).map(function(k){return r[k]}).join(' · '))+'</div>'}).join('')}).join(''))}
+
+/* ---------- forms ---------- */
+function enqForm(e){var c=e?S.cm[e.customer_id]||{}:{},v=e?{cn:c.name,cp:c.phone,ce:c.email,cc:c.city,cs:c.source,eb:e.budget,et:e.title,er:e.requirement}:{};
+var F=[{id:'cn',l:'Customer name *'},{id:'cp',l:'Mobile',ty:'tel',ph:'98765 43210'},{id:'ce',l:'Email',ty:'email'},{id:'cc',l:'City'},{id:'cs',l:'Source',o:[['','Select source']].concat(SRC.map(function(s){return [s,s]}))},{id:'eb',l:'Budget (₹)',im:'numeric'},{id:'et',l:'Enquiry title *',w:1,ph:'e.g. 3BHK interior, Andheri'},{id:'er',l:'Requirement notes',ta:1,w:1}];
+if(!e&&S.c.length)F.unshift({id:'cx',l:'Existing customer (optional)',w:1,o:[['','New customer']].concat(S.c.map(function(x){return [x.id,x.name]}))});
+formModal(e?'Edit enquiry':'New enquiry',F,v,async function(f){
+var ph=f.cp.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,''),b=f.eb.replace(/,/g,''),useC=!e&&f.cx;
+if(!useC&&f.cn.length<2)return 'Enter the customer name.';if(f.et.length<2)return 'Enter an enquiry title.';
+if(!useC&&ph&&!/^[6-9]\d{9}$/.test(ph))return 'Enter a valid 10-digit Indian mobile number.';
+if(!useC&&f.ce&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.ce))return 'Enter a valid email address.';
+if(b&&(isNaN(b)||Number(b)<0))return 'Budget must be a number.';
+var cd={name:f.cn,phone:ph||null,email:f.ce||null,city:f.cc||null,source:f.cs||null},ed={title:f.et,requirement:f.er||null,budget:b?Number(b):null},bad='Could not save. Please try again.',r;
+if(e){r=await SB.from('customers').update(cd).eq('id',e.customer_id);if(!r.error)r=await SB.from('enquiries').update(ed).eq('id',e.id);if(r.error)return bad}
+else{var cid=useC;if(!useC){cd.workspace_id=S.ws;var c2=await SB.from('customers').insert(cd).select('id').single();if(c2.error)return bad;cid=c2.data.id}
+ed.workspace_id=S.ws;ed.customer_id=cid;ed.status='new';r=await SB.from('enquiries').insert(ed);if(r.error){if(!useC)await SB.from('customers').delete().eq('id',cid);return bad}toast('+2 XP · Enquiry added')}
+await loadAll();return null})}
+function quoForm(x){if(!S.e.length)return toast('Add an enquiry first.');
+var v=x?{qe:x.enquiry_id,qa:x.amount,qs:x.status,qd:x.sent_on,qv:x.valid_until,qn:x.notes}:{qs:'draft'};
+formModal(x?'Edit quotation':'New quotation',[{id:'qe',l:'Enquiry *',w:1,o:S.e.map(function(e){return [e.id,cn(e.customer_id)+' – '+e.title]})},{id:'qa',l:'Amount (₹) *',im:'numeric'},{id:'qs',l:'Status',o:Object.keys(QS).map(function(k){return [k,QS[k]]})},{id:'qd',l:'Sent on',ty:'date'},{id:'qv',l:'Valid until',ty:'date'},{id:'qn',l:'Notes',ta:1,w:1}],v,async function(f){
+var en=S.em[f.qe],a=f.qa.replace(/,/g,'');if(!en)return 'Select an enquiry.';if(!a||isNaN(a)||Number(a)<=0)return 'Enter a valid amount.';
+if(f.qd&&f.qv&&f.qv<f.qd)return 'Valid until cannot be before the sent date.';
+var sd=f.qd;if(f.qs!=='draft'&&!sd)sd=today();
+var d={enquiry_id:en.id,customer_id:en.customer_id,amount:Number(a),status:f.qs,sent_on:sd||null,valid_until:f.qv||null,notes:f.qn||null},r;
+if(x)r=await SB.from('quotations').update(d).eq('id',x.id);else{d.workspace_id=S.ws;r=await SB.from('quotations').insert(d)}
+if(r.error)return 'Could not save. Please try again.';if(!x&&f.qs!=='draft')toast('+5 XP · Quotation sent');await loadAll();return null})}
+function folForm(f,cid){if(!S.c.length)return toast('Add an enquiry first.');
+var d=new Date(Date.now()+864e5);d.setHours(10,0,0,0);
+var v=f?{fc:f.customer_id,fq:f.quotation_id,fd:lcl(f.due_at),fn:f.note}:{fc:cid||S.c[0].id,fd:lcl(d)};
+formModal(f?'Edit follow-up':'New follow-up',[{id:'fc',l:'Customer *',w:1,o:S.c.map(function(c){return [c.id,c.name]})},{id:'fq',l:'Quotation (optional, sets the customer)',w:1,o:[['','None']].concat(S.q.map(function(q){return [q.id,cn(q.customer_id)+' · '+inr(q.amount)]}))},{id:'fd',l:'Due date and time *',ty:'datetime-local'},{id:'fn',l:'Note',ph:'e.g. Ask about decision'}],v,async function(x){
+if(!x.fd)return 'Choose a due date and time.';var q=S.qm[x.fq],o={customer_id:q?q.customer_id:x.fc,quotation_id:x.fq||null,due_at:new Date(x.fd).toISOString(),note:x.fn||null},r;
+if(f)r=await SB.from('followups').update(o).eq('id',f.id);else{o.workspace_id=S.ws;r=await SB.from('followups').insert(o)}
+if(r.error)return 'Could not save. Please try again.';await loadAll();return null})}
+function openCust(id){var c=S.cm[id];if(!c)return;
+var es=S.e.filter(function(e){return e.customer_id===id}),qs=S.q.filter(function(q){return q.customer_id===id}),fs=S.f.filter(function(f){return f.customer_id===id});
+var L=function(t,a){return '<h4>'+t+' ('+a.length+')</h4>'+(a.length?a.map(function(x){return '<div class="it"><div>'+x[0]+'</div><div class="s">'+x[1]+'</div></div>'}).join(''):'<div class="s">None yet</div>')};
+openModal('<div class="mh"><h3>'+esc(c.name)+'</h3><button class="lk" id="mx" type="button">✕</button></div><p class="s" style="margin:4px 0 0">'+[c.phone,c.email,c.city,c.source&&'via '+c.source].filter(Boolean).map(esc).join(' · ')+'</p>'+
+L('Enquiries',es.map(function(e){return [esc(e.title),ST[e.status]]}))+L('Quotations',qs.map(function(q){return [inr(q.amount),QS[q.status]]}))+L('Follow-ups',fs.map(function(f){return [esc(f.note||'Follow-up'),(f.done?'Done · ':'')+fdt(f.due_at)]}))+
+'<div class="row"><button class="btn" id="cf" type="button">+ Follow-up</button><button class="btn g" id="cc" type="button">Close</button></div>');
+$('cc').onclick=closeModal;$('cf').onclick=function(){closeModal();folForm(null,id)}}
+
+/* ---------- message drafts ---------- */
+var TM={en:{q:'Hello {n}, I hope you are doing well. I wanted to check whether you had a chance to review the quotation of {a} for {t}. I am happy to answer any questions or adjust it to suit you.\n\nRegards,\n{b}',e:'Hello {n}, thank you for your enquiry about {t}. I wanted to follow up and see how I can help you move forward.\n\nRegards,\n{b}',g:'Hello {n}, a gentle follow-up regarding {t}. Please let me know if you would like to go ahead, or if anything needs to change.\n\nRegards,\n{b}'},
+hi:{q:'Namaste {n} ji, umeed hai aap theek honge. {t} ke liye bheje gaye {a} ke quotation ke baare mein poochna tha. Koi sawal ho ya badlav chahiye to zaroor bataiye.\n\nDhanyavaad,\n{b}',e:'Namaste {n} ji, {t} ke baare mein aapki enquiry ke liye dhanyavaad. Hum follow up kar rahe hain, bataiye hum aapki kaise madad kar sakte hain.\n\nDhanyavaad,\n{b}',g:'Namaste {n} ji, {t} ke baare mein ek chhota sa follow up. Aage badhna ho ya kuch badalna ho, to kripya bataiye.\n\nDhanyavaad,\n{b}'}};
+function msgModal(f){var c=S.cm[f.customer_id]||{},q=S.qm[f.quotation_id],en=q&&S.em[q.enquiry_id];
+openModal('<div class="mh"><h3>Message for '+esc(c.name)+'</h3><button class="lk" id="mx" type="button">✕</button></div><p class="s" style="margin:6px 0 0">Review and edit, then copy or open in WhatsApp. SamSaarthi never sends messages on its own.</p><div class="fg"><div><label for="mLang">Language</label><select id="mLang"><option value="en">English</option><option value="hi">Hinglish</option></select></div><div><label for="mType">Message type</label><select id="mType"><option value="q">Quotation reminder</option><option value="e">Enquiry follow-up</option><option value="g">Gentle nudge</option></select></div><div class="full"><label for="mText">Message</label><textarea id="mText" rows="8"></textarea></div></div><div class="row"><button class="btn" id="mCopy" type="button">Copy message</button><a class="btn g" id="mWa" href="#" target="_blank" rel="noopener" style="text-decoration:none">Open in WhatsApp</a></div><div class="msg" id="mmsg" role="status"></div>');
+$('mType').value=q?'q':'e';
+var wa=function(){var p=(c.phone||'').replace(/\D/g,'');if(p.length===10)p='91'+p;$('mWa').href='https://wa.me/'+(p.length>=11?p:'')+'?text='+encodeURIComponent($('mText').value)};
+var build=function(){var hi=$('mLang').value==='hi',ty=$('mType').value;if(ty==='q'&&!q)ty='e';
+$('mText').value=TM[$('mLang').value][ty].replace(/\{n\}/g,c.name||'').replace(/\{t\}/g,(en&&en.title)||(hi?'aapki enquiry':'your enquiry')).replace(/\{a\}/g,q?inr(q.amount):'').replace(/\{b\}/g,S.wsName);wa()};
+$('mLang').onchange=build;$('mType').onchange=build;$('mText').oninput=wa;build();
+$('mCopy').onclick=async function(){try{await navigator.clipboard.writeText($('mText').value);setMsg($('mmsg'),'Message copied. Paste it in WhatsApp, SMS or email.','ok')}catch(e){$('mText').select();setMsg($('mmsg'),'Press Ctrl + C to copy the selected message.','ok')}}}
+
+/* ---------- actions ---------- */
+async function act(a,k,id,b){
+if(a==='new'){if(k==='e')enqForm();else if(k==='q')quoForm();else folForm();return}
+var o=({e:S.em,q:S.qm,f:S.fm})[k][id];if(!o)return;
+if(a==='edit'){if(k==='e')enqForm(o);else if(k==='q')quoForm(o);else folForm(o)}
+else if(a==='del'){if(!confirm('Delete this '+({e:'enquiry',q:'quotation',f:'follow-up'})[k]+'?'))return;var r=await SB.from(({e:'enquiries',q:'quotations',f:'followups'})[k]).delete().eq('id',id);if(r.error)toast('Could not delete.');else loadAll()}
+else if(a==='done'){var r2=await SB.from('followups').update({done:!o.done,done_at:o.done?null:new Date().toISOString()}).eq('id',id);if(r2.error)return toast('Could not update.');
+if(!o.done){var p=b.getBoundingClientRect();boom(p.left+p.width/2,p.top);toast('+10 XP · Follow-up done')}loadAll()}
+else if(a==='msg')msgModal(o)}
+document.addEventListener('click',function(ev){var t=ev.target;
+if(t.closest('#mx'))return closeModal();
+var n=t.closest('.nb[data-t]');if(n)return go(n.getAttribute('data-t'));
+var ad=t.closest('[data-adm]');if(ad){var x=S.users[+ad.getAttribute('data-i')];if(ad.getAttribute('data-adm')==='view')admView(x);
+else{var why=prompt('Reason for emergency access (min 10 characters). The user can see this in their access log:');if(why)SB.rpc('admin_open_emergency_access',{ws:x.workspace_id,reason:why,minutes:60}).then(function(r){if(r.error)toast(r.error.message);else{toast('Access open for 60 minutes');rAdm()}})}return}
+var b=t.closest('[data-a]');if(b){ev.preventDefault();return act(b.getAttribute('data-a'),b.getAttribute('data-k'),b.getAttribute('data-id'),b)}
+var c=t.closest('[data-c]');if(c){ev.preventDefault();openCust(c.getAttribute('data-c'))}});
+document.addEventListener('change',async function(ev){var s=ev.target.closest('select.st');if(!s)return;
+var k=s.getAttribute('data-k'),r=await SB.from(k==='e'?'enquiries':'quotations').update({status:s.value}).eq('id',s.getAttribute('data-id'));
+if(r.error){toast('Could not update status.');return loadAll()}
+if(k==='e'&&s.value==='won'){var p=s.getBoundingClientRect();boom(p.left+p.width/2,p.top);toast('+50 XP · Deal won! 🎉')}
+else if(k==='q'&&s.value==='accepted'){var p2=s.getBoundingClientRect();boom(p2.left+p2.width/2,p2.top);toast('Quotation accepted 🎉')}
+loadAll()});
 </script>
 </body>
 </html>
