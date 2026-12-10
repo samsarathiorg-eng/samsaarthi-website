@@ -189,7 +189,13 @@ footer{background:#05080C}footer .c{border-color:var(--line)}.logo.light{--cut:#
 #helpW .hn{font-size:11px;color:var(--mut,var(--muted));text-align:center;padding:0 12px 10px}
 @keyframes hpop{from{transform:scale(.96);opacity:0}}
 @media(max-width:860px){#helpW.app{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+.fds{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.fds .fd{grid-column:auto;margin-top:0;align-items:flex-start}@media(max-width:860px){.fds{grid-template-columns:1fr}}
+.tl{color:var(--ac);text-decoration:none;font-weight:600}.tl:hover{text-decoration:underline}
+.res{grid-column:1/-1;font-size:14.5px}.res.ok{border:1px solid var(--gold);border-left-width:3px;background:var(--soft);padding:14px;border-radius:6px}.res.bad{color:#ff7d8a}
+.stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+.form textarea:focus,.form input:focus,.form select:focus{outline:0;border-color:var(--ac)}
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="emb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/><circle cx="50" cy="50" r="48.7" fill="none" stroke="#B69A6A" stroke-width=".8"/><path d="M62 35C54 24 35 26 35 40c0 13 30 8 30 23 0 13-20 16-30 6" fill="none" stroke="var(--cut)" stroke-width="5.6" stroke-linecap="round"/><path d="M67 19l12.5 7.5L67 34z" fill="#B69A6A"/></symbol></defs></svg>
@@ -197,7 +203,7 @@ footer{background:#05080C}footer .c{border-color:var(--line)}.logo.light{--cut:#
 <header><div class="wrap">
 <a class="logo" href="#home" aria-label="SamSaarthi home"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">Sam<b>Saarthi</b></div><div class="tag">Guiding every opportunity forward.</div></span></a>
 <button id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#who">Who It’s For</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a><a href="app/">Sign in</a><a class="btn" href="#contact">Get Early Access</a></nav>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#who">Who It’s For</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a><a class="btn" href="app/">Sign in</a></nav>
 </div></header>
 
 <main>
@@ -264,20 +270,46 @@ footer{background:#05080C}footer .c{border-color:var(--line)}.logo.light{--cut:#
 
 <section id="pricing"><div class="wrap">
 <h2>Simple, proposed pricing.</h2>
-<p class="sub">These are proposed introductory prices. Final features and pricing will be confirmed after pilot testing. No payment is collected on this website.</p>
+<p class="sub">Early access is free. Paid plans are billed monthly in rupees through Razorpay once payments open, and you can cancel any time. Prices are proposed and may change after pilot testing. No payment is taken on this website itself.</p>
 <div class="plans">
 <div class="plan"><h3>Starter</h3><div class="pr">Free<small> early-access trial</small></div><p style="color:var(--muted);font-size:14px">Try SamSaarthi during early access.</p><ul><li>Enquiry organisation</li><li>Quotation tracking</li><li>Basic follow-up reminders</li></ul><a class="btn ghost" href="#contact">Join Early Access</a></div>
-<div class="plan feat"><h3>Growth</h3><div class="pr">₹499<small> / month, proposed</small></div><p style="font-size:14px">For growing enquiry-driven businesses.</p><ul><li>Everything in Starter</li><li>Follow-up message preparation</li><li>Business insights</li></ul><a class="btn gold" href="#contact">Join Early Access</a></div>
-<div class="plan"><h3>Pro</h3><div class="pr">₹999<small> / month, proposed</small></div><p style="color:var(--muted);font-size:14px">For teams that want deeper visibility.</p><ul><li>Everything in Growth</li><li>Extended reporting</li><li>Priority support</li></ul><a class="btn ghost" href="#contact">Join Early Access</a></div>
+<div class="plan feat"><h3>Growth</h3><div class="pr">₹499<small> / month, proposed</small></div><p style="font-size:14px">For growing enquiry-driven businesses.</p><ul><li>Everything in Starter</li><li>Follow-up message preparation</li><li>Business insights</li></ul><a class="btn gold" id="planG" href="#contact">Join Early Access</a></div>
+<div class="plan"><h3>Pro</h3><div class="pr">₹999<small> / month, proposed</small></div><p style="color:var(--muted);font-size:14px">For teams that want deeper visibility.</p><ul><li>Everything in Growth</li><li>Extended reporting</li><li>Priority support</li></ul><a class="btn ghost" id="planP" href="#contact">Join Early Access</a></div>
 </div></div></section>
 
 <section class="alt" id="about"><div class="wrap about">
 <h2>Every Business Deserves a Better Saathi.</h2>
 <div class="t"><p>SamSaarthi was envisioned with a simple belief: managing a growing business should not mean losing track of valuable customer opportunities.</p><p>We want to make everyday business management simpler by helping small businesses organise enquiries, track quotations and stay connected with potential customers.</p><p>Our goal is to become a trusted companion for India’s growing small-business community.</p></div>
 
-<div class="fd"><div class="av" aria-hidden="true">SD</div><div><h3>Shraddha Prakash Daute</h3><div class="r">Founder, SamSaarthi · Mumbai</div><p>Shraddha is a product manager who builds products around real user problems. She is creating SamSaarthi, working closely with small businesses to make enquiry and quotation follow-ups simple and dependable.</p></div></div>
+<div class="fds"><div class="fd"><div class="av" aria-hidden="true">SD</div><div><h3>Shraddha Daute</h3><div class="r">Founder, SamSaarthi · Mumbai</div><p>Shraddha is a product manager who builds products around real user problems. She is creating SamSaarthi, working closely with small businesses to make enquiry and quotation follow-ups simple and dependable.</p></div></div>
+<div class="fd"><div class="av" aria-hidden="true">SP</div><div><h3>Sameer Parange</h3><div class="r">Co-founder, SamSaarthi</div><p>Sameer is an experienced marketing expert who has worked across various industries.</p><p style="margin-top:8px"><a class="tl" href="tel:+919769612007">📞 +91 97696 12007</a></p></div></div></div>
 </div></section>
 
+<section class="alt" id="reviews"><div class="wrap">
+<h2>What users say</h2>
+<p class="sub" id="revSub">Reviews are published only after we check them. We never write reviews ourselves.</p>
+<div class="grid" id="revList"></div>
+<form class="form" id="rvForm" novalidate aria-label="Write a review">
+<div class="f"><label for="rv_n">Your name</label><input id="rv_n" autocomplete="name"><span class="err"></span></div>
+<div class="f"><label for="rv_b">Business (optional)</label><input id="rv_b" autocomplete="organization"></div>
+<div class="f full"><label for="rv_r">Rating</label><select id="rv_r"><option value="5">★★★★★  Excellent</option><option value="4">★★★★☆  Good</option><option value="3">★★★☆☆  Okay</option><option value="2">★★☆☆☆  Poor</option><option value="1">★☆☆☆☆  Bad</option></select></div>
+<div class="f full"><label for="rv_t">Your review</label><textarea id="rv_t" rows="4" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit"></textarea><span class="err"></span></div>
+<input id="rv_h" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div class="f full"><button class="btn" type="submit">Submit review</button></div>
+<div class="res" id="rvRes" role="status"></div>
+</form></div></section>
+<section id="feedback"><div class="wrap">
+<h2>Tell us what you need</h2>
+<p class="sub">What would you like to see on SamSaarthi? Your ideas decide what we build next.</p>
+<form class="form" id="fbForm" novalidate aria-label="Share feedback">
+<div class="f full"><label for="fb_k">What is this about?</label><select id="fb_k"><option value="feature">A new feature</option><option value="improvement">An improvement to something that exists</option><option value="integration">A tool I want it to connect with</option><option value="other">Something else</option></select></div>
+<div class="f full"><label for="fb_m">Your idea or feedback</label><textarea id="fb_m" rows="4" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit"></textarea><span class="err"></span></div>
+<div class="f"><label for="fb_n">Name (optional)</label><input id="fb_n" autocomplete="name"></div>
+<div class="f"><label for="fb_e">Email (optional)</label><input id="fb_e" type="email" autocomplete="email"><span class="err"></span></div>
+<input id="fb_h" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div class="f full"><button class="btn" type="submit">Send feedback</button></div>
+<div class="res" id="fbRes" role="status"></div>
+</form></div></section>
 <section id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <div class="faq" id="faqs"></div></div></section>
@@ -302,9 +334,9 @@ footer{background:#05080C}footer .c{border-color:var(--line)}.logo.light{--cut:#
 
 <footer><div class="wrap">
 <div><a class="logo light" href="#home" style="margin-bottom:14px"><svg class="em"><use href="#emb"/></svg><span class="div"></span><span><div class="wm">Sam<b>Saarthi</b></div><div class="tag">Guiding every opportunity forward.</div></span></a><p style="max-width:300px">A smarter way to manage customer enquiries, track quotations and stay on top of every follow-up.</p><p style="margin-top:12px">Mumbai, India<br><a href="mailto:samsaarthiorg@gmail.com" style="display:inline">samsaarthiorg@gmail.com</a></p></div>
-<div><h4>Product</h4><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="app/">Sign in</a></div>
+<div><h4>Product</h4><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#feedback">Feedback</a><a href="app/">Sign in</a></div>
 <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a></div>
-<div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
+<div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund.html">Cancellation and Refund Policy</a></div>
 <div class="c">© 2026 SamSaarthi. All rights reserved.</div>
 </div></footer>
 
@@ -357,6 +389,42 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 </script>
 <script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.card,.steps>div,.plan,.fd,details').forEach(function(el){el.classList.add('rv');io.observe(el)})})();</script>
 <script>
+window.addEventListener('load',function(){
+var PAY_LIVE=false;
+var $=function(i){return document.getElementById(i)},sb=window.supabase?supabase.createClient('https://fmbvegyaiigzkswcxexr.supabase.co','sb_publishable_FBNA_PBw5jcaI8698wWx4w_r5jzr2DD'):null;
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+if(PAY_LIVE){$('planG').textContent='Choose Growth';$('planG').href='app/?plan=growth';$('planP').textContent='Choose Pro';$('planP').href='app/?plan=pro'}
+function cool(k){var t=+(localStorage.getItem(k)||0);if(Date.now()-t<60000)return false;try{localStorage.setItem(k,Date.now())}catch(e){}return true}
+function note(el,t,ok){el.textContent=t;el.className='res'+(ok?' ok':' bad')}
+function err(inp,msg){var s=inp.closest('.f').querySelector('.err');if(s)s.textContent=msg||'';inp.setAttribute('aria-invalid',!!msg);return !msg}
+async function loadRev(){if(!sb)return;var r=await sb.from('site_reviews').select('name,business,rating,body').eq('approved',true).order('created_at',{ascending:false}).limit(9);
+if(r.error||!r.data||!r.data.length){$('revList').innerHTML='<p class="muted" style="grid-column:1/-1">No reviews yet. Be the first to share yours below.</p>';return}
+$('revList').innerHTML=r.data.map(function(x){return '<div class="card"><div class="stars" aria-label="'+x.rating+' out of 5">'+'★'.repeat(x.rating)+'<span style="opacity:.25">'+'★'.repeat(5-x.rating)+'</span></div><p style="margin:8px 0 12px">'+esc(x.body)+'</p><p style="color:var(--muted);font-size:14px;margin:0"><b style="color:var(--ink)">'+esc(x.name)+'</b>'+(x.business?' · '+esc(x.business):'')+'</p></div>'}).join('')}
+loadRev();
+$('rvForm').addEventListener('submit',async function(e){e.preventDefault();var R=$('rvRes');R.textContent='';R.className='res';
+if($('rv_h').value)return;
+var n=$('rv_n'),t=$('rv_t'),ok=[err(n,n.value.trim().length<2?'Enter your name.':''),err(t,t.value.trim().length<10?'Please write at least 10 characters.':'')].every(Boolean);
+if(!ok)return;if(!sb)return note(R,'Reviews are unavailable right now. Please try again later.');
+if(!cool('ss_rv'))return note(R,'Please wait a minute before sending another review.');
+var b=this.querySelector('button');b.disabled=true;
+var r=await sb.from('site_reviews').insert({name:n.value.trim(),business:$('rv_b').value.trim()||null,rating:+$('rv_r').value,body:t.value.trim()});
+b.disabled=false;if(r.error){localStorage.removeItem('ss_rv');return note(R,'Sorry, we could not send your review. Please try again.')}
+if(window.mailAdmin)mailAdmin('New website review to approve',{name:n.value.trim(),business:$('rv_b').value,rating:$('rv_r').value,review:t.value.trim()});
+this.reset();note(R,'Thank you! Your review will appear here after we check it.',1)});
+$('fbForm').addEventListener('submit',async function(e){e.preventDefault();var R=$('fbRes');R.textContent='';R.className='res';
+if($('fb_h').value)return;
+var m=$('fb_m'),em=$('fb_e'),ok=[err(m,m.value.trim().length<5?'Please write at least 5 characters.':''),err(em,em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())?'Enter a valid email or leave it empty.':'')].every(Boolean);
+if(!ok)return;if(!sb)return note(R,'Feedback is unavailable right now. Please try again later.');
+if(!cool('ss_fb'))return note(R,'Please wait a minute before sending more feedback.');
+var b=this.querySelector('button');b.disabled=true;
+var d={kind:$('fb_k').value,message:m.value.trim(),name:$('fb_n').value.trim()||null,email:em.value.trim()||null};
+var r=await sb.from('site_feedback').insert(d);b.disabled=false;
+if(r.error){localStorage.removeItem('ss_fb');return note(R,'Sorry, we could not send your feedback. Please try again.')}
+if(window.mailAdmin)mailAdmin('New website feedback ('+d.kind+')',{name:d.name||'Visitor',email:d.email||'',feedback:d.message});
+this.reset();note(R,'Thank you! Your idea has reached the team.',1)});
+});
+</script>
+<script>
 window.HELP={mode:'site',kb:[
 ['What is SamSaarthi',['what is','samsaarthi','about','product','kya hai'],'SamSaarthi helps small businesses manage customer enquiries, track quotations and stay on top of every follow-up.'],
 ['Who is it for',['who','industry','interior','wedding','coaching','real estate','renovation','use it'],'It is built for enquiry-driven small businesses such as interior designers, renovation firms, wedding planners, real estate consultants, coaching institutes and service providers.'],
@@ -365,6 +433,7 @@ window.HELP={mode:'site',kb:[
 ['Join or sign in',['join','early access','sign up','signup','register','account','sign in','login','start'],'Tap “Get Early Access” to register your interest, or “Sign in” to open the platform and create an account.'],
 ['Mobile',['mobile','phone','android','iphone','app'],'SamSaarthi works in your phone’s browser. There is no store app yet.'],
 ['Data privacy',['privacy','data','secure','safe'],'Each business sees only its own data. Details are in the Privacy Policy linked in the footer.'],
+['Payments',['pay','payment','razorpay','upi','card','invoice','subscribe','subscription','cancel'],'Early access is free. Paid plans are billed monthly in rupees through Razorpay once payments open, and you can cancel any time from the Plan screen inside the platform.'],
 ['Contact',['contact','email','call','human','person','support'],'You can write to samsaarthiorg@gmail.com, or tap “Talk to the team” here and I will pass your message on.']
 ],sug:['What is SamSaarthi?','How much does it cost?','Does it send WhatsApp messages?'],em:'',
 needEmail:function(){return true},email:function(){return this.em},setEmail:function(v){this.em=v},
