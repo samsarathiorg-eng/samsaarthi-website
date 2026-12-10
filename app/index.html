@@ -103,6 +103,10 @@ body.pre{--ac:#2DB7FF;--acd:#001018;--gold:#FFCB3D}
 body.pre #helpW .hb{box-shadow:0 10px 30px -8px rgba(45,183,255,.55)}
 #authView{background:radial-gradient(700px 340px at 50% -8%,rgba(45,183,255,.18),transparent)}#authView .acard{border-color:#16314a;box-shadow:0 30px 80px -40px rgba(45,183,255,.35)}
 .gpill{display:inline-block;margin-top:18px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,203,61,.5);background:rgba(255,203,61,.1);color:var(--gold);font:600 12px Inter,sans-serif}
+.g3{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){.g3{grid-template-columns:1fr}}
+.plc ul{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:8px;color:var(--mut);font-size:14px}.plc li::before{content:"✓ ";color:var(--ac)}
+.plc.cur{border-color:rgba(184,255,60,.5)}.price{font:800 30px Manrope,sans-serif;margin:6px 0 0}.price small{font:500 14px Inter;color:var(--mut)}
+.stars{color:var(--gold);letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -137,10 +141,10 @@ var $=function(i){return document.getElementById(i)};
 var ST={new:'New',contacted:'Contacted',site_visit:'Site visit',quotation_sent:'Quotation sent',negotiation:'Negotiation',won:'Won',lost:'Lost'};
 var QS={draft:'Draft',sent:'Sent',negotiation:'Negotiation',accepted:'Accepted',lost:'Lost'};
 var SRC=['Website','Referral','WhatsApp','Phone call','Instagram','Other'];
-var P={home:'M3 11l9-8 9 8M5 10v10h14V10',inbox:'M4 5h16v11H8l-4 4z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',bell:'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M17 5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.4 4 6'};
-var NAV=[['Home','home','Home'],['Enq','inbox','Enquiries'],['Quo','doc','Quotes'],['Fol','bell','Follow-ups'],['Ins','bars','Insights']];
+var P={card:'M3 6h18v12H3zM3 10h18',home:'M3 11l9-8 9 8M5 10v10h14V10',inbox:'M4 5h16v11H8l-4 4z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',bell:'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M17 5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.4 4 6'};
+var NAV=[['Home','home','Home'],['Enq','inbox','Enquiries'],['Quo','doc','Quotes'],['Fol','bell','Follow-ups'],['Ins','bars','Insights'],['Plan','card','Plan']];
 var S={uid:null,ws:null,wsName:'',admin:false,tab:'Home',c:[],e:[],q:[],f:[],cm:{},em:{},qm:{},fm:{},eq:'',es:'',qq:'',qf:''};
-var recov=false;(function(){var tp=new URLSearchParams(location.search).get('tab');if(['Home','Enq','Quo','Fol','Ins','Adm'].indexOf(tp)>-1)S.tab=tp})();
+var recov=false;(function(){var q=new URLSearchParams(location.search),tp=q.get('tab');if(['Home','Enq','Quo','Fol','Ins','Adm','Plan'].indexOf(tp)>-1)S.tab=tp;if(q.get('plan')){S.tab='Plan';S.wantPlan=q.get('plan')}})();
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function inrs(n){n=Number(n)||0;if(n>=1e7)return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' L';return '₹'+Math.round(n).toLocaleString('en-IN')}
@@ -214,6 +218,7 @@ SB.from('quotations').select('id,amount,status,sent_on,valid_until,notes,enquiry
 SB.from('followups').select('id,due_at,note,done,done_at,customer_id,quotation_id,created_at').order('due_at',{ascending:true})]);
 if(r.some(function(x){return x.error})){toast('Could not load data. Please refresh.');return}
 S.c=r[0].data;S.e=r[1].data;S.q=r[2].data;S.f=r[3].data;
+SB.from('subscriptions').select('plan,status,current_period_end').maybeSingle().then(function(x){S.sub=x.data||null;if(S.tab==='Plan')render()});
 ['c','e','q','f'].forEach(function(k){var m={};S[k].forEach(function(o){m[o.id]=o});S[k+'m']=m});render();updBadges();checkDue()}
 async function boot(u){S.uid=u.id;S.email=u.email;$('who').textContent=u.email;
 var w=await SB.from('workspaces').select('id,name').limit(1).maybeSingle();if(w.data){S.ws=w.data.id;S.wsName=w.data.name}
@@ -242,7 +247,7 @@ return '<div class="it"><div><div class="t"><a href="#" data-c="'+f.customer_id+
 (mini?'':'<button class="lk" data-a="edit"'+id+' type="button">Edit</button><button class="lk" data-a="del"'+id+' type="button">Delete</button>')+'</div></div>'}
 
 /* ---------- views ---------- */
-function render(){var V={Home:rHome,Enq:rEnq,Quo:rQuo,Fol:rFol,Ins:rIns,Adm:rAdm};(V[S.tab]||rHome)();document.querySelectorAll('[data-n]').forEach(cu)}
+function render(){var V={Home:rHome,Enq:rEnq,Quo:rQuo,Fol:rFol,Ins:rIns,Plan:rPlan,Adm:rAdm};(V[S.tab]||rHome)();document.querySelectorAll('[data-n]').forEach(cu)}
 function rHome(){var g=game(),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening',
 open=S.q.filter(function(q){return ['draft','sent','negotiation'].indexOf(q.status)>-1}),
 due=S.f.filter(function(f){var b=bucket(f);return b==='over'||b==='today'}),dn=S.e.filter(function(e){return e.status==='won'}).length,ls=S.e.filter(function(e){return e.status==='lost'}).length;
@@ -330,9 +335,9 @@ function folForm(f,cid){if(!S.c.length)return toast('Add an enquiry first.');
 var d=new Date(Date.now()+864e5);d.setHours(10,0,0,0);
 var v=f?{fc:f.customer_id,fq:f.quotation_id,fd:lcl(f.due_at),fn:f.note}:{fc:cid||S.c[0].id,fd:lcl(d)};
 formModal(f?'Edit follow-up':'New follow-up',[{id:'fc',l:'Customer *',w:1,o:S.c.map(function(c){return [c.id,c.name]})},{id:'fq',l:'Quotation (optional, sets the customer)',w:1,o:[['','None']].concat(S.q.map(function(q){return [q.id,cn(q.customer_id)+' · '+inr(q.amount)]}))},{id:'fd',l:'Due date and time *',ty:'datetime-local'},{id:'fn',l:'Note',ph:'e.g. Ask about decision'}],v,async function(x){
-var np=notifPerm();if(!x.fd)return 'Choose a due date and time.';var q=S.qm[x.fq],o={customer_id:q?q.customer_id:x.fc,quotation_id:x.fq||null,due_at:new Date(x.fd).toISOString(),note:x.fn||null,pushed_at:null},r;
+var np=notifPerm();if(!x.fd)return 'Choose a due date and time.';var q=S.qm[x.fq],o={customer_id:q?q.customer_id:x.fc,quotation_id:x.fq||null,due_at:new Date(x.fd).toISOString(),note:x.fn||null},r;
 if(f)r=await SB.from('followups').update(o).eq('id',f.id);else{o.workspace_id=S.ws;r=await SB.from('followups').insert(o)}
-if(r.error)return 'Could not save. Please try again.';askDone(await np);await loadAll();return null})}
+if(r.error){console.error(r.error);return 'Could not save ('+(r.error.code||'error')+': '+String(r.error.message||'').slice(0,90)+'). Please try again.'}askDone(await np);await loadAll();return null})}
 function openCust(id){var c=S.cm[id];if(!c)return;
 var es=S.e.filter(function(e){return e.customer_id===id}),qs=S.q.filter(function(q){return q.customer_id===id}),fs=S.f.filter(function(f){return f.customer_id===id});
 var L=function(t,a){return '<h4>'+t+' ('+a.length+')</h4>'+(a.length?a.map(function(x){return '<div class="it"><div>'+x[0]+'</div><div class="s">'+x[1]+'</div></div>'}).join(''):'<div class="s">None yet</div>')};
@@ -365,6 +370,7 @@ else if(a==='msg')msgModal(o)}
 document.addEventListener('click',function(ev){var t=ev.target;
 if(t.closest('#mx'))return closeModal();
 var n=t.closest('.nb[data-t]');if(n)return go(n.getAttribute('data-t'));
+var md=t.closest('[data-mod]');if(md)return modAct(md);var sbn=t.closest('[data-sub]');if(sbn)return subAct(sbn);
 var tx=t.closest('[data-tix]');if(tx)return tixAct(tx);
 var ad=t.closest('[data-adm]');if(ad){var x=S.users[+ad.getAttribute('data-i')];if(ad.getAttribute('data-adm')==='view')admView(x);
 else{var why=prompt('Reason for emergency access (min 10 characters). The user can see this in their access log:');if(why)SB.rpc('admin_open_emergency_access',{ws:x.workspace_id,reason:why,minutes:60}).then(function(r){if(r.error)toast(r.error.message);else{toast('Access open for 60 minutes');rAdm()}})}return}
@@ -377,6 +383,61 @@ if(k==='e'&&s.value==='won'){var p=s.getBoundingClientRect();boom(p.left+p.width
 else if(k==='q'&&s.value==='accepted'){var p2=s.getBoundingClientRect();boom(p2.left+p2.width/2,p2.top);toast('Quotation accepted 🎉')}
 loadAll()});
 
+
+
+/* ---------- plans and payments ---------- */
+var PAYMENTS_ENABLED=false;
+var PLANS={starter:{n:'Starter',p:'Free',f:['Enquiry organisation','Quotation tracking','Basic follow-up reminders']},growth:{n:'Growth',p:'₹499',f:['Everything in Starter','Follow-up message preparation','Business insights']},pro:{n:'Pro',p:'₹999',f:['Everything in Growth','Extended reporting','Priority support']}};
+var SUBST={created:'Payment pending',authenticated:'Active',active:'Active',pending:'Payment pending',halted:'Payment failed',cancelling:'Cancels at period end',cancelled:'Cancelled',completed:'Completed',paused:'Paused',expired:'Expired'};
+function curPlan(){var s=S.sub;return s&&['active','authenticated','cancelling','pending','halted'].indexOf(s.status)>-1?s.plan:'starter'}
+function rPlan(){var s=S.sub,cp=curPlan(),live=s&&['active','authenticated','cancelling'].indexOf(s.status)>-1;
+$('view').innerHTML='<div class="head"><div><h1>Plan</h1><p class="mut">Your plan and billing.</p></div></div>'+
+'<div class="card" style="margin-bottom:14px"><div class="lvl"><div><div class="s">Current plan</div><div class="n" style="font-size:28px">'+PLANS[cp].n+'</div></div>'+(s&&cp!=='starter'?'<span class="pill '+(live?'ok':'bad')+'">'+(SUBST[s.status]||s.status)+'</span>':'<span class="pill ok">Free early access</span>')+'</div>'+
+(s&&s.current_period_end&&cp!=='starter'?'<p class="s" style="margin:10px 0 0">'+(s.status==='cancelling'?'Access continues until ':'Next renewal on ')+dt(String(s.current_period_end).slice(0,10))+'.</p>':'')+
+(live&&s.status!=='cancelling'?'<div class="row"><button class="btn g" data-sub="cancel" type="button">Cancel plan</button></div>':'')+'</div>'+
+(PAYMENTS_ENABLED?'':'<div class="card" style="margin-bottom:14px;border-color:rgba(201,174,124,.5)"><b>Paid plans open soon.</b><p class="s" style="margin:4px 0 0">You are on free early access with every feature. We will tell you before payments begin.</p></div>')+
+'<div class="grid g3">'+['starter','growth','pro'].map(function(k){var p=PLANS[k],btn;
+if(k==='starter')btn=cp==='starter'?'<button class="btn g" disabled type="button">Current plan</button>':'';
+else if(cp===k)btn='<button class="btn g" disabled type="button">Current plan</button>';
+else if(!PAYMENTS_ENABLED)btn='<button class="btn g" disabled type="button">Opens soon</button>';
+else if(live)btn='<button class="btn g" disabled type="button">Cancel current plan first</button>';
+else btn='<button class="btn" data-sub="'+k+'" type="button">Subscribe</button>';
+return '<div class="card plc'+(cp===k?' cur':'')+'"><h3>'+p.n+'</h3><div class="price">'+p.p+(k==='starter'?'':'<small> / month</small>')+'</div><ul>'+p.f.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>'+btn+'</div>'}).join('')+'</div>'+
+'<div class="card"><h3 style="margin-bottom:6px">Payment history</h3><div id="pay" class="s">Loading…</div><p class="s" style="margin:12px 0 0">Payments are processed securely by Razorpay. SamSaarthi never sees or stores your card or UPI details.</p></div>';
+SB.from('subscription_payments').select('id,amount,status,paid_at').order('paid_at',{ascending:false}).limit(12).then(function(r){if(!$('pay'))return;
+$('pay').innerHTML=r.data&&r.data.length?r.data.map(function(x){return '<div class="it"><div>'+fdt(x.paid_at)+'</div><div>'+inr(x.amount)+' · '+esc(x.status)+'</div></div>'}).join(''):'No payments yet.'})}
+function loadRzp(){return new Promise(function(res,rej){if(window.Razorpay)return res();var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function waitSub(){for(var i=0;i<10;i++){await new Promise(function(r){setTimeout(r,2000)});var x=await SB.from('subscriptions').select('plan,status,current_period_end').maybeSingle();
+if(x.data){S.sub=x.data;if(['active','authenticated'].indexOf(x.data.status)>-1){toast('Your plan is active. Thank you!');break}}}
+if(S.tab==='Plan')render()}
+async function subAct(el){var a=el.getAttribute('data-sub');
+if(a==='cancel'){if(!confirm('Cancel your plan? You keep access until the end of the paid period.'))return;
+var c=await SB.functions.invoke('billing',{body:{action:'cancel'}});if(c.error||(c.data&&c.data.error))return toast((c.data&&c.data.error)||'Could not cancel. Please try again.');
+toast('Plan will cancel at the end of the period.');S.sub=(await SB.from('subscriptions').select('plan,status,current_period_end').maybeSingle()).data;return render()}
+if(!PAYMENTS_ENABLED)return toast('Paid plans open soon.');
+el.disabled=true;
+try{var r=await SB.functions.invoke('billing',{body:{action:'create',plan:a}});
+if(r.error||!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Could not start payment.');
+await loadRzp();
+var z=new Razorpay({key:r.data.key_id,subscription_id:r.data.subscription_id,name:'SamSaarthi',description:PLANS[a].n+' plan, monthly',prefill:{email:S.email},theme:{color:'#B8FF3C'},
+handler:function(){toast('Payment received. Activating your plan…');waitSub()}});
+z.on('payment.failed',function(){toast('Payment failed. Please try again.')});z.open()}
+catch(e){toast(e.message||'Could not start payment.')}
+el.disabled=false}
+
+/* ---------- admin: reviews and feedback ---------- */
+async function loadMod(){var after=$('tix');if(!after)return;
+['rev','fbk'].forEach(function(id){if(!$(id)){var d=document.createElement('div');d.id=id;d.className='card';d.style.marginBottom='14px';after.parentNode.insertBefore(d,$('adm'))}});
+var r=await SB.from('site_reviews').select('id,name,business,rating,body,approved,created_at').order('created_at',{ascending:false}).limit(50),
+f=await SB.from('site_feedback').select('id,kind,message,name,email,created_at').order('created_at',{ascending:false}).limit(50);
+var pend=(r.data||[]).filter(function(x){return !x.approved}).length;
+$('rev').innerHTML='<h3 style="margin-bottom:8px">Website reviews <span class="pill '+(pend?'bad':'ok')+'">'+pend+' to approve</span></h3>'+(r.data&&r.data.length?r.data.map(function(x){return '<div class="it"><div><div class="t"><span class="stars">'+'★'.repeat(x.rating)+'</span> '+esc(x.name)+(x.business?' · '+esc(x.business):'')+'</div><div class="s">'+esc(x.body)+'</div></div><div class="rr"><span class="pill '+(x.approved?'ok':'bad')+'">'+(x.approved?'Published':'Pending')+'</span><button class="lk" data-mod="'+(x.approved?'hide':'ok')+'" data-id="'+x.id+'" type="button">'+(x.approved?'Unpublish':'Approve')+'</button><button class="lk" data-mod="delrev" data-id="'+x.id+'" type="button">Delete</button></div></div>'}).join(''):'<div class="empty">No reviews yet.</div>');
+$('fbk').innerHTML='<h3 style="margin-bottom:8px">Website feedback <span class="pill">'+((f.data||[]).length)+'</span></h3>'+(f.data&&f.data.length?f.data.map(function(x){return '<div class="it"><div><div class="t">'+esc(x.kind)+'</div><div class="s">'+esc(x.message)+'</div><div class="s">'+esc([x.name,x.email].filter(Boolean).join(' · '))+' · '+fdt(x.created_at)+'</div></div><div class="rr"><button class="lk" data-mod="delfb" data-id="'+x.id+'" type="button">Delete</button></div></div>'}).join(''):'<div class="empty">No feedback yet.</div>')}
+async function modAct(el){var a=el.getAttribute('data-mod'),id=el.getAttribute('data-id'),r;
+if(a==='ok'||a==='hide')r=await SB.from('site_reviews').update({approved:a==='ok'}).eq('id',id);
+else if(a==='delrev'){if(!confirm('Delete this review?'))return;r=await SB.from('site_reviews').delete().eq('id',id)}
+else{if(!confirm('Delete this feedback?'))return;r=await SB.from('site_feedback').delete().eq('id',id)}
+if(r.error)toast('Could not update.');else loadMod()}
 
 /* ---------- phone push (Android and iPhone) ---------- */
 var VAPID_PUBLIC='PASTE_VAPID_PUBLIC_KEY_HERE';
@@ -430,7 +491,7 @@ if(!r.data||!r.data.length||!$('mytix'))return;$('mytix').innerHTML='<h4>Your su
 async function pollTix(){var r=await SB.from('support_tickets').select('id',{count:'exact',head:true}).eq('status','open');if(r.error)return;var n=r.count||0;
 if(S.tixN!=null&&n>S.tixN)notify('New support ticket','A user needs help. Tap to open Admin.','tix','Adm');
 S.tixN=n;updBadges();if(S.tab==='Adm'&&$('tix'))loadTix()}
-async function rAdm(){await rAdmUsers();var t=document.createElement('div');t.id='tix';t.className='card';t.style.marginBottom='14px';var ad=$('adm');if(ad)ad.parentNode.insertBefore(t,ad);loadTix()}
+async function rAdm(){await rAdmUsers();var t=document.createElement('div');t.id='tix';t.className='card';t.style.marginBottom='14px';var ad=$('adm');if(ad)ad.parentNode.insertBefore(t,ad);loadTix();loadMod()}
 async function loadTix(){if(!$('tix'))return;var r=await SB.from('support_tickets').select('id,user_email,business_name,subject,description,transcript,page,status,created_at').order('created_at',{ascending:false}).limit(50);
 if(r.error){$('tix').innerHTML='<div class="empty">Could not load tickets.</div>';return}S.tix=r.data;var open=r.data.filter(function(x){return x.status==='open'}).length;
 $('tix').innerHTML='<h3 style="margin-bottom:8px">Support tickets <span class="pill '+(open?'bad':'ok')+'">'+open+' open</span></h3>'+(r.data.length?r.data.map(function(x,i){return '<div class="it"><div><div class="t">'+esc(x.subject)+'</div><div class="s">'+esc(x.business_name||'')+' · '+esc(x.user_email||'')+' · '+fdt(x.created_at)+' · #'+x.id.slice(0,6).toUpperCase()+(x.page?' · from '+esc(x.page):'')+'</div></div><div class="rr"><span class="pill '+(x.status==='open'?'bad':'ok')+'">'+x.status+'</span><button class="lk" data-tix="view" data-i="'+i+'" type="button">View chat</button><a class="lk" href="mailto:'+esc(x.user_email||'')+'?subject='+encodeURIComponent('Re: '+x.subject)+'">Reply by email</a><button class="lk" data-tix="'+(x.status==='open'?'res':'reopen')+'" data-i="'+i+'" type="button">'+(x.status==='open'?'Resolve':'Reopen')+'</button></div></div>'}).join(''):'<div class="empty">No tickets yet.</div>')}
@@ -457,6 +518,7 @@ window.HELP={mode:'app',kb:[
 ['Delete account or export data',['delete account','close account','export','download data','backup'],'Account deletion and data export are not self-service yet. Tap “Talk to the team” and I will raise a ticket for it.'],
 ['Pricing',['price','pricing','cost','plan','payment','charge','free'],'SamSaarthi is in early access. The proposed prices are ₹499 and ₹999 a month, and no payment is collected right now.'],
 ['Mobile',['mobile','phone','android','iphone','install','home screen'],'SamSaarthi works in your phone’s browser. There is no store app yet. On Android, use “Add to Home screen” in your browser menu for quick access.'],
+['Plans and payments',['subscribe','subscription','billing','upgrade','razorpay','upi','invoice','receipt','cancel plan','plan change'],'Open the Plan tab to see your plan. Paid plans are billed monthly in rupees through Razorpay, and you can cancel any time from the same screen. You keep access until the end of the period you paid for.'],
 ['Something is not working',['bug','error','not working','broken','stuck','slow','blank','crash','issue','problem'],'Try refreshing the page once. If it still fails, tell me which screen you were on and what you saw.']
 ],sug:['Add an enquiry','Set a reminder','Draft a message'],em:'',
 needEmail:function(){return !S.uid},email:function(){return S.uid?S.email:this.em},setEmail:function(v){this.em=v},
