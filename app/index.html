@@ -412,12 +412,13 @@ if(x.data){S.sub=x.data;if(['active','authenticated'].indexOf(x.data.status)>-1)
 if(S.tab==='Plan')render()}
 async function subAct(el){var a=el.getAttribute('data-sub');
 if(a==='cancel'){if(!confirm('Cancel your plan? You keep access until the end of the paid period.'))return;
-var c=await SB.functions.invoke('billing',{body:{action:'cancel'}});if(c.error||(c.data&&c.data.error))return toast((c.data&&c.data.error)||'Could not cancel. Please try again.');
+var c=await SB.functions.invoke('billing',{body:{action:'cancel'}});if(c.error){console.error(c.error);var cm='';try{var cb=await c.error.context.json();cm=cb.error||''}catch(x){}return toast(cm||'Could not cancel. Please try again.')}if(c.data&&c.data.error)return toast(c.data.error);
 toast('Plan will cancel at the end of the period.');S.sub=(await SB.from('subscriptions').select('plan,status,current_period_end').maybeSingle()).data;return render()}
 if(!PAYMENTS_ENABLED)return toast('Paid plans open soon.');
 el.disabled=true;
 try{var r=await SB.functions.invoke('billing',{body:{action:'create',plan:a}});
-if(r.error||!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Could not start payment.');
+if(r.error){console.error(r.error);var em='';try{var eb=await r.error.context.json();em=eb.error||''}catch(x){}throw new Error(em||('Payment service problem ('+(r.error.name||'error')+')'))}
+if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Could not start payment.');
 await loadRzp();
 var z=new Razorpay({key:r.data.key_id,subscription_id:r.data.subscription_id,name:'SamSaarthi',description:PLANS[a].n+' plan, monthly',prefill:{email:S.email},theme:{color:'#B8FF3C'},
 handler:function(){toast('Payment received. Activating your plan…');waitSub()}});
