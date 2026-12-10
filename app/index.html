@@ -386,7 +386,7 @@ loadAll()});
 
 
 /* ---------- plans and payments ---------- */
-var PAYMENTS_ENABLED=false;
+var PAYMENTS_ENABLED=true;
 var PLANS={starter:{n:'Starter',p:'Free',f:['Enquiry organisation','Quotation tracking','Basic follow-up reminders']},growth:{n:'Growth',p:'₹499',f:['Everything in Starter','Follow-up message preparation','Business insights']},pro:{n:'Pro',p:'₹999',f:['Everything in Growth','Extended reporting','Priority support']}};
 var SUBST={created:'Payment pending',authenticated:'Active',active:'Active',pending:'Payment pending',halted:'Payment failed',cancelling:'Cancels at period end',cancelled:'Cancelled',completed:'Completed',paused:'Paused',expired:'Expired'};
 function curPlan(){var s=S.sub;return s&&['active','authenticated','cancelling','pending','halted'].indexOf(s.status)>-1?s.plan:'starter'}
