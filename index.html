@@ -390,7 +390,7 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 <script>(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.card,.steps>div,.plan,.fd,details').forEach(function(el){el.classList.add('rv');io.observe(el)})})();</script>
 <script>
 window.addEventListener('load',function(){
-var PAY_LIVE=false;
+var PAY_LIVE=true;
 var $=function(i){return document.getElementById(i)},sb=window.supabase?supabase.createClient('https://fmbvegyaiigzkswcxexr.supabase.co','sb_publishable_FBNA_PBw5jcaI8698wWx4w_r5jzr2DD'):null;
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 if(PAY_LIVE){$('planG').textContent='Choose Growth';$('planG').href='app/?plan=growth';$('planP').textContent='Choose Pro';$('planP').href='app/?plan=pro'}
